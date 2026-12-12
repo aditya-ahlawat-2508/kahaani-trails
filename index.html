@@ -370,7 +370,7 @@ dialog::backdrop{background:rgba(6,24,26,.6)}
 <section class="band" id="upcoming" aria-labelledby="upT" style="background:var(--tint)">
   <div class="wrap">
     <h2 id="upT">Seats in the next departures are filling</h2>
-    <p class="lead">Each departure takes up to 4 families. Hold your family's seats with no payment and confirm within 7 days.</p>
+    <p class="lead">Each departure has 20 seats in one Tempo Traveller (about 4 families). Hold your family's seats with no payment and confirm within 7 days.</p>
     <div class="deps" id="deps"></div>
     <p class="note" style="margin-top:12px">Sample departure dates for preview. Real dates will be announced before launch.</p>
   </div>
@@ -863,9 +863,9 @@ const FAM=[['Sharma family','#f4a62a'],['Verma family','#ef6f5e'],['Gupta family
  rows.forEach((r,i)=>{const x=36+i*42;[[40,0],[78,1],[150,2]].forEach((p,j)=>{const f=r[j];const c=f<0?'#e8e2d6':FAM[f][1];s+=`<rect x="${x}" y="${p[0]+(j==2?0:0)}" width="32" height="32" rx="8" fill="${c}"/>`});});
  s+=`<rect x="36" y="118" width="280" height="22" rx="6" fill="#fdf0d9"/><text x="176" y="134" text-anchor="middle" font-size="13" fill="#5b6667" font-family="Mukta">Aisle</text></svg>`;$('#vanArt').innerHTML=s;
  $('#legend').innerHTML=FAM.map(f=>`<span><i style="background:${f[1]}"></i>${f[0]}</span>`).join('')+'<span><i style="background:#e8e2d6"></i>Spare seats for naps and bags</span><span class="note">Example seating</span>'})();
-const DEP=[['manali-sissu','2027-01-23',3],['nainital-mukteshwar','2027-02-13',2],['jodhpur-jaisalmer','2027-03-06',1],['amritsar','2027-03-27',3],['badrinath-chopta','2027-05-22',2],['tehri-gangotri','2027-06-05',4]];
-$('#deps').innerHTML=DEP.map(([id,d,fam])=>{const t=T.find(x=>x.id===id);const [y,mo,da]=d.split('-').map(Number);const left=4-fam;
- return `<div class="dep"><div class="when"><b>${da} ${MON[mo-1]}</b>${y} · ${t.days}D/${t.nights}N</div><div><h3>${esc(t.name)}</h3><span class="note">${esc(t.region)} · from ${rupee(t.price)} per adult</span></div><div class="seats"><div class="bar"><i style="width:${fam/4*100}%"></i></div><small>${fam} of 4 families booked${left?` · ${left} family slot${left>1?'s':''} left`:' · waitlist open'}</small></div><button class="btn ${left?'b-mango':'b-ghost'}" type="button" data-open="${esc(id)}">${left?'Hold seats':'Join waitlist'}</button></div>`}).join('');
+const SEATS=20;const DEP=[['manali-sissu','2027-01-23',16],['nainital-mukteshwar','2027-02-13',9],['jodhpur-jaisalmer','2027-03-06',5],['amritsar','2027-03-27',17],['badrinath-chopta','2027-05-22',11],['tehri-gangotri','2027-06-05',20]];
+$('#deps').innerHTML=DEP.map(([id,d,bk])=>{const t=T.find(x=>x.id===id);const [y,mo,da]=d.split('-').map(Number);const left=SEATS-bk;
+ return `<div class="dep"><div class="when"><b>${da} ${MON[mo-1]}</b>${y} · ${t.days}D/${t.nights}N</div><div><h3>${esc(t.name)}</h3><span class="note">${esc(t.region)} · from ${rupee(t.price)} per adult</span></div><div class="seats"><div class="bar"><i style="width:${bk/SEATS*100}%"></i></div><small>${left?(left<=5?`<b style="color:#b4471f">Only ${left} seat${left>1?'s':''} left</b>`:`<b>${left} seats left</b>`)+` · ${bk} of ${SEATS} booked`:`<b>Full</b> · waitlist open`}</small></div><button class="btn ${left?'b-mango':'b-ghost'}" type="button" data-open="${esc(id)}">${left?'Hold seats':'Join waitlist'}</button></div>`}).join('');
 $('#wall').innerHTML=['snow','desert','lakes','heritage','adventure','spiritual','mountains','lakes','snow'].map((m,i)=>`<div>${scene(m,200,200,{seed:i+2})}</div>`).join('');
 const FAQ=[['Can we book only our own families, without strangers?','Yes. If you have 3 or 4 families, the van and the trip are yours, and we can move dates to suit your school holidays.'],
  ['We are only one family. Can we still come?','Yes. Join a fixed departure and travel with other families with kids of similar ages.'],
