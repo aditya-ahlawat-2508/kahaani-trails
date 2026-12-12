@@ -17,7 +17,7 @@
   {
    "f": "images/jodhpur-jaisalmer-3.jpg",
    "cap": "Sunset over the sand dunes near Jaisalmer",
-   "by": "This Photo was taken by Timothy A. Gonsalves.  Feel free to use my photos, but p",
+   "by": "Timothy A. Gonsalves",
    "lic": "CC BY-SA 4.0",
    "page": "https://commons.wikimedia.org/wiki/File:Sunset_Sand_Dunes_Jaisalmer_Dec14_DSC_6540.jpg"
   },
@@ -47,7 +47,7 @@
   {
    "f": "images/amritsar-2.jpg",
    "cap": "The Golden Temple (Harmandir Sahib)",
-   "by": "This picture has been taken by Oleg Yunakov. Contact e-mail: yunakovgmail.com. I",
+   "by": "Oleg Yunakov",
    "lic": "CC BY-SA 3.0",
    "page": "https://commons.wikimedia.org/wiki/File:Hamandir_Sahib_(Golden_Temple).jpg"
   },
@@ -77,7 +77,7 @@
   {
    "f": "images/manali-sissu-2.jpg",
    "cap": "Beas Valley near Manali",
-   "by": "Original:  Biswarup Ganguly\nDerivative work:  UnpetitproleX",
+   "by": "Biswarup Ganguly (derivative: UnpetitproleX)",
    "lic": "CC BY 3.0",
    "page": "https://commons.wikimedia.org/wiki/File:Beas_Valley_-_Palchan_-_Kullu_2014-05-10_(edit).jpg"
   },
@@ -161,6 +161,66 @@
    "by": "Rohan Pinto",
    "lic": "CC BY-SA 4.0",
    "page": "https://commons.wikimedia.org/wiki/File:Jibhi_Waterfall_Gate.jpg"
+  }
+ ],
+ "udaipur-chittorgarh": [
+  {
+   "f": "images/udaipur-chittorgarh-1.jpg",
+   "cap": "Lake Pichola at sunset, Udaipur",
+   "by": "UnpetitproleX",
+   "lic": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Lake_Pichola_at_sunset,_Udaipur,_Rajasthan,_India.jpg"
+  },
+  {
+   "f": "images/udaipur-chittorgarh-2.jpg",
+   "cap": "City Palace seen from Lake Pichola",
+   "by": "Jakub Hałun",
+   "lic": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:City_Palace,_Udaipur,_20191207_1542_7282.jpg"
+  },
+  {
+   "f": "images/udaipur-chittorgarh-3.jpg",
+   "cap": "City Palace, Udaipur",
+   "by": "Jakub Hałun",
+   "lic": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:20191207_City_Palace,_Udaipur_1701_7325.jpg"
+  },
+  {
+   "f": "images/udaipur-chittorgarh-4.jpg",
+   "cap": "Carved temple inside Chittorgarh Fort",
+   "by": "Navneet Sharma",
+   "lic": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Shiva_Temple_Chittaurgarh_Fort.jpg"
+  },
+  {
+   "f": "images/udaipur-chittorgarh-5.jpg",
+   "cap": "Badal Mahal, Kumbhalgarh Fort",
+   "by": "Sharvarism",
+   "lic": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Scenic_view_of_The_Badal_Mahal.jpg"
+  },
+  {
+   "f": "images/udaipur-chittorgarh-6.jpg",
+   "cap": "Fort wall and bastion, Kumbhalgarh",
+   "by": "Sharvarism",
+   "lic": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:The_bastion_with_the_fortification_wall.jpg"
+  }
+ ],
+ "rishikesh-mussoorie-chakrata": [
+  {
+   "f": "images/rishikesh-mussoorie-chakrata-1.jpg",
+   "cap": "Lakshman Jhula, Rishikesh",
+   "by": "McKay Savage from London, UK",
+   "lic": "CC BY 2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Rishikesh,_Lakshman_Jhula.jpg"
+  },
+  {
+   "f": "images/rishikesh-mussoorie-chakrata-2.jpg",
+   "cap": "The Ganga and the suspension bridge, Rishikesh",
+   "by": "आशीष_भटनागर",
+   "lic": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Lakshman_jhula,_Rishikesh_2.jpg"
   }
  ]
 }

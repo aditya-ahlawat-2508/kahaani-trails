@@ -1,51 +1,59 @@
-# Kahaani Trails website
+# Kahaani Trails
 
-A single-page website for family group road trips (3 to 4 families in one Tempo Traveller) from Ghaziabad, Delhi and Noida. Brand name is provisional: change the `BRAND` constant in the script at the bottom of `index.html`.
+Family group trips from Ghaziabad, Delhi and Noida. A single-page site (`index.html`) with 10 trips, day-by-day timed itineraries, a seat plan, an enquiry form that opens WhatsApp, and a "Plan my trip" chat that matches a family to the best trip.
 
-## Files
+## Plan my trip chat
 
-- `index.html`: the whole site (HTML, CSS, JavaScript and trip data).
-- `images/`: trip photos.
-- `photos.json`: photo captions and credits used by the site.
-- `trips.json`: trip data (itineraries, prices, seasons).
+The chat works out of the box with a rule-based matcher (English and Hinglish), no server needed. To add a short AI-written note after each recommendation, deploy `server/` (see `server/README.md`) and set `CHAT_API` near the top of the chat script in `index.html` to its URL.
 
-## Photo credits and licence
+**Never put an API key in `index.html` or in this repo.** The key lives only in the proxy's `ANTHROPIC_API_KEY` environment variable.
 
-Photos come from Wikimedia Commons and are licensed CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). You must credit the photographer, as the site does in each gallery and the footer, and share any edited versions under the same licence. Trips without photos show illustrations.
+## Photo credits
 
-### jodhpur-jaisalmer
-- Jaisalmer Fort's golden sandstone walls: Clément Bardot, CC BY-SA 4.0, [source](https://commons.wikimedia.org/wiki/File:Jaisalmer_Fort,_India.jpg)
-- Mehrangarh Fort, Jodhpur: Jakub Hałun, CC BY-SA 4.0, [source](https://commons.wikimedia.org/wiki/File:20191210_Mehrangarh_Fort,_Jodhpur_1016_7834.jpg)
-- Sunset over the sand dunes near Jaisalmer: This Photo was taken by Timothy A. Gonsalves.  Feel free to use my photos, but p, CC BY-SA 4.0, [source](https://commons.wikimedia.org/wiki/File:Sunset_Sand_Dunes_Jaisalmer_Dec14_DSC_6540.jpg)
-- Carved windows of Mehrangarh Fort: Yann (talk), CC BY-SA 4.0, [source](https://commons.wikimedia.org/wiki/File:Mehrangarh_Fort_2,_Jodhpur,_Rajasthan,_India.jpg)
-- A folk musician playing in the Thar desert: Ihsanwayfarer, CC BY-SA 4.0, [source](https://commons.wikimedia.org/wiki/File:Rajasthan_Folk_Music.jpg)
+Photos are from Wikimedia Commons under free licences (all CC BY-SA 4.0 unless noted); each is credited in the site footer and trip gallery.
 
-### amritsar
-- The Golden Temple at night: Marsmux, CC BY-SA 4.0, [source](https://commons.wikimedia.org/wiki/File:Golden_Temple_nighttime.jpg)
-- The Golden Temple (Harmandir Sahib): This picture has been taken by Oleg Yunakov. Contact e-mail: yunakovgmail.com. I, CC BY-SA 3.0, [source](https://commons.wikimedia.org/wiki/File:Hamandir_Sahib_(Golden_Temple).jpg)
-- The Golden Temple and its sacred pool: Paulrudd, CC BY-SA 4.0, [source](https://commons.wikimedia.org/wiki/File:Sikh_pilgrim_at_the_Golden_Temple_(Harmandir_Sahib)_in_Amritsar,_India.jpg)
-- Jallianwala Bagh memorial: Bijay chaurasia, CC BY-SA 4.0, [source](https://commons.wikimedia.org/wiki/File:Panorama_of_Jallianwala_Bagh-IMG_6348.jpg)
+### Golden Desert: Jodhpur & Jaisalmer
+- Jaisalmer Fort's golden sandstone walls: Clément Bardot, [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Jaisalmer_Fort,_India.jpg)
+- Mehrangarh Fort, Jodhpur: Jakub Hałun, [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:20191210_Mehrangarh_Fort,_Jodhpur_1016_7834.jpg)
+- Sunset over the sand dunes near Jaisalmer: Timothy A. Gonsalves, [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Sunset_Sand_Dunes_Jaisalmer_Dec14_DSC_6540.jpg)
+- Carved windows of Mehrangarh Fort: Yann (talk), [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Mehrangarh_Fort_2,_Jodhpur,_Rajasthan,_India.jpg)
+- A folk musician playing in the Thar desert: Ihsanwayfarer, [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Rajasthan_Folk_Music.jpg)
 
-### manali-sissu
-- Snow play at Solang Valley: Bleezebub, CC BY-SA 4.0, [source](https://commons.wikimedia.org/wiki/File:Solang_valley_under_snow,_2015.jpg)
-- Beas Valley near Manali: Original:  Biswarup Ganguly
-Derivative work:  UnpetitproleX, CC BY 3.0, [source](https://commons.wikimedia.org/wiki/File:Beas_Valley_-_Palchan_-_Kullu_2014-05-10_(edit).jpg)
-- Mountains and wildflowers near Sissu, Lahaul: Timothy Gonsalves, CC BY-SA 4.0, [source](https://commons.wikimedia.org/wiki/File:Wildflowers_Mountains_Sissu_Lahaul_Jul19_D72_10447.jpg)
-- The road near the Atal Tunnel, Rohtang: Jagseer S Sidhu, CC BY-SA 4.0, [source](https://commons.wikimedia.org/wiki/File:Atal_Tunnel_01_(cropped).jpg)
-- Hidimba Devi Temple, Manali: Ganesh Mohan T, CC BY-SA 4.0, [source](https://commons.wikimedia.org/wiki/File:Hidimba_Devi_Temple,_Dhungri_Manali_3.jpg)
+### Golden Temple & Wagah: Amritsar
+- The Golden Temple at night: Marsmux, [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Golden_Temple_nighttime.jpg)
+- The Golden Temple (Harmandir Sahib): Oleg Yunakov, [CC BY-SA 3.0](https://commons.wikimedia.org/wiki/File:Hamandir_Sahib_(Golden_Temple).jpg)
+- The Golden Temple and its sacred pool: Paulrudd, [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Sikh_pilgrim_at_the_Golden_Temple_(Harmandir_Sahib)_in_Amritsar,_India.jpg)
+- Jallianwala Bagh memorial: Bijay chaurasia, [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Panorama_of_Jallianwala_Bagh-IMG_6348.jpg)
 
-### shimla-narkanda
-- Snowfall in Shimla: UnpetitproleX, CC BY-SA 4.0, [source](https://commons.wikimedia.org/wiki/File:Longwood_(Shimla).jpg)
-- Snowy hillside homes, Narkanda: Gv3101992, CC BY-SA 4.0, [source](https://commons.wikimedia.org/wiki/File:Narkanda_India1.jpg)
-- Shimla town on its hillside: Navneet Sharma, CC BY-SA 4.0, [source](https://commons.wikimedia.org/wiki/File:Cityscape_of_Shimla.jpg)
-- The palace at Chail: Shubhankar Sakalkale, CC BY-SA 4.0, [source](https://commons.wikimedia.org/wiki/File:The_Palace_at_Chail_near_Shimla.jpg)
-- Himalayan peaks seen from Narkanda: Ashish Gupta from Noida, India, CC BY 2.0, [source](https://commons.wikimedia.org/wiki/File:Narkanda_DSC_5958_(22095899772).jpg)
+### Snow & Tunnel: Manali, Sissu & Koksar
+- Snow play at Solang Valley: Bleezebub, [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Solang_valley_under_snow,_2015.jpg)
+- Beas Valley near Manali: Biswarup Ganguly (derivative: UnpetitproleX), [CC BY 3.0](https://commons.wikimedia.org/wiki/File:Beas_Valley_-_Palchan_-_Kullu_2014-05-10_(edit).jpg)
+- Mountains and wildflowers near Sissu, Lahaul: Timothy Gonsalves, [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Wildflowers_Mountains_Sissu_Lahaul_Jul19_D72_10447.jpg)
+- The road near the Atal Tunnel, Rohtang: Jagseer S Sidhu, [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Atal_Tunnel_01_(cropped).jpg)
+- Hidimba Devi Temple, Manali: Ganesh Mohan T, [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Hidimba_Devi_Temple,_Dhungri_Manali_3.jpg)
 
-### jibhi
-- Jalori Pass meadow and forest: Manish57335, CC BY-SA 4.0, [source](https://commons.wikimedia.org/wiki/File:Jalori_Pass.jpg)
-- Camping at Jalori Pass: Manish57335, CC BY-SA 4.0, [source](https://commons.wikimedia.org/wiki/File:Camping_at_Jalori_pass.jpg)
-- Jibhi waterfall gate: Rohan Pinto, CC BY-SA 4.0, [source](https://commons.wikimedia.org/wiki/File:Jibhi_Waterfall_Gate.jpg)
+### Apple Country: Chail, Shimla, Theog & Narkanda
+- Snowfall in Shimla: UnpetitproleX, [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Longwood_(Shimla).jpg)
+- Snowy hillside homes, Narkanda: Gv3101992, [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Narkanda_India1.jpg)
+- Shimla town on its hillside: Navneet Sharma, [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Cityscape_of_Shimla.jpg)
+- The palace at Chail: Shubhankar Sakalkale, [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:The_Palace_at_Chail_near_Shimla.jpg)
+- Himalayan peaks seen from Narkanda: Ashish Gupta from Noida, India, [CC BY 2.0](https://commons.wikimedia.org/wiki/File:Narkanda_DSC_5958_(22095899772).jpg)
 
-## Notes
+### Hidden Himachal: Jibhi, Shoja & Shangarh
+- Jalori Pass meadow and forest: Manish57335, [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Jalori_Pass.jpg)
+- Camping at Jalori Pass: Manish57335, [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Camping_at_Jalori_pass.jpg)
+- Jibhi waterfall gate: Rohan Pinto, [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Jibhi_Waterfall_Gate.jpg)
 
-Departure dates on the site are samples, prices are rough estimates, and there are no real reviews yet. Replace before launch.
+### Lakes & Forts: Udaipur & Chittorgarh
+- Lake Pichola at sunset, Udaipur: UnpetitproleX, [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Lake_Pichola_at_sunset,_Udaipur,_Rajasthan,_India.jpg)
+- City Palace seen from Lake Pichola: Jakub Hałun, [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:City_Palace,_Udaipur,_20191207_1542_7282.jpg)
+- City Palace, Udaipur: Jakub Hałun, [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:20191207_City_Palace,_Udaipur_1701_7325.jpg)
+- Carved temple inside Chittorgarh Fort: Navneet Sharma, [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Shiva_Temple_Chittaurgarh_Fort.jpg)
+- Badal Mahal, Kumbhalgarh Fort: Sharvarism, [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Scenic_view_of_The_Badal_Mahal.jpg)
+- Fort wall and bastion, Kumbhalgarh: Sharvarism, [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:The_bastion_with_the_fortification_wall.jpg)
+
+### River to Ridge: Rishikesh, Mussoorie & Chakrata
+- Lakshman Jhula, Rishikesh: McKay Savage from London, UK, [CC BY 2.0](https://commons.wikimedia.org/wiki/File:Rishikesh,_Lakshman_Jhula.jpg)
+- The Ganga and the suspension bridge, Rishikesh: आशीष_भटनागर, [CC BY-SA 3.0](https://commons.wikimedia.org/wiki/File:Lakshman_jhula,_Rishikesh_2.jpg)
+
+Remaining trips currently show illustrations until free-licence photos are added.
