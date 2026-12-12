@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kahaani Trails</title>
+<meta name="claude:search" content="A family travel website for group road trips in a Tempo Traveller, where three or four families travel together on kid-friendly itineraries across Rajasthan, Punjab, Himachal and Uttarakhand. Visitors browse illustrated trip cards, filter by interest, children's ages and month, open a day-by-day itinerary, estimate a family price and send an enquiry on WhatsApp. It looks like a warm, illustrated travel agency landing page in teal and mango.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Mukta:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf2,#0b1f22);--card:light-dark(#ffffff,#12302f);--ink:light-dark(#1f2a2b,#f3efe6);--soft:light-dark(#5b6667,#b8c4c2);
+--teal:#0f5c63;--teal2:light-dark(#0f5c63,#7fd0cf);--deep:light-dark(#0b4248,#06181a);--mango:#f4a62a;--coral:#ef6f5e;--line:light-dark(#eadfcc,#24403f);--tint:light-dark(#fdf0d9,#173836)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Mukta,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:"Baloo 2",Mukta,system-ui,sans-serif;line-height:1.08;margin:0 0 .4em;font-weight:700}
+h1{font-size:clamp(36px,5.2vw,58px);letter-spacing:-.5px}
+h2{font-size:clamp(30px,3.6vw,44px)}
+h3{font-size:22px}
+p{margin:0 0 1em}
+a{color:inherit}
+img,svg{max-width:100%;display:block}
+.band{padding-block:clamp(40px,6vw,88px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{font-size:clamp(17px,1.6vw,20px);color:var(--soft);max-width:62ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 22px;border-radius:999px;border:0;font:600 17px Mukta,sans-serif;cursor:pointer;text-decoration:none;white-space:nowrap;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--mango);outline-offset:2px}
+@media(max-width:520px){nav .btn{padding:8px 14px;font-size:15px;min-height:44px}.logo{font-size:20px}}
+.b-mango{background:var(--mango);color:#2b1a00;box-shadow:0 6px 0 #c97f10}
+.b-teal{background:var(--teal);color:#fff}
+.b-ghost{background:transparent;color:inherit;border:2px solid currentColor}
+.b-wa{background:#25d366;color:#06321a}
+/* top + nav */
+.top{background:var(--deep);color:#e8f4f2;font-size:15px;padding:6px max(5vw,16px);display:flex;flex-wrap:wrap;gap:6px 22px;justify-content:space-between}
+.top a{text-decoration:none}
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:18px;padding:10px max(5vw,16px);max-width:none}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 24px "Baloo 2",sans-serif;color:var(--teal2);margin-right:auto}
+.logo svg{width:40px;height:40px}
+.links{display:flex;gap:4px;flex-wrap:wrap}
+.links a{padding:10px 12px;border-radius:10px;text-decoration:none;font-weight:600}
+.links a:hover{background:var(--tint)}
+@media(max-width:860px){.links{display:none}}
+/* hero */
+.hero{background:linear-gradient(180deg,#ffd796 0%,#ffe9c4 55%,var(--bg) 100%);color:#1f2a2b;padding-bottom:0}
+:root[data-theme=dark] .hero{background:linear-gradient(180deg,#2a4a5c 0%,#16323a 60%,var(--bg) 100%);color:#f3efe6}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .hero{background:linear-gradient(180deg,#2a4a5c 0%,#16323a 60%,var(--bg) 100%);color:#f3efe6}}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:center}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.hero .wrap.fw{display:block}
+.hero p.lead{color:inherit;opacity:.85}
+.pill{display:inline-flex;align-items:center;gap:8px;background:#fff;color:#0f5c63;border-radius:999px;padding:6px 14px;font-weight:600;font-size:15px;margin-bottom:16px;box-shadow:0 2px 0 rgba(0,0,0,.08)}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--coral)}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 10px}
+.scene{border-radius:28px;overflow:hidden;box-shadow:0 24px 60px -20px rgba(15,92,99,.45);aspect-ratio:6/5}
+.scene svg{width:100%;height:100%}
+.finder{margin-top:clamp(28px,4vw,48px);background:var(--card);color:var(--ink);border-radius:24px;padding:18px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:12px;align-items:end;box-shadow:0 18px 40px -22px rgba(0,0,0,.35);border:1px solid var(--line);position:relative;z-index:2}
+@media(max-width:760px){.finder{grid-template-columns:minmax(0,1fr)}}
+label{display:block;font-weight:600;font-size:15px;margin-bottom:4px}
+select,input,textarea{width:100%;min-height:48px;font:16px Mukta,sans-serif;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+textarea{min-height:90px}
+/* moods */
+.moods{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:26px}
+.mood{all:unset;cursor:pointer;border-radius:20px;overflow:hidden;background:var(--card);border:2px solid var(--line);display:flex;flex-direction:column;transition:transform .15s,border-color .15s}
+.mood:hover,.mood[aria-pressed=true]{transform:translateY(-3px);border-color:var(--mango)}
+.mood:focus-visible{outline:3px solid var(--mango)}
+.mood .art{aspect-ratio:4/3}
+.mood b{display:block;padding:10px 14px 2px;font:700 19px "Baloo 2",sans-serif}
+.mood span{padding:0 14px 12px;font-size:14px;color:var(--soft)}
+/* trips */
+.trips-head{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
+.count{color:var(--soft);font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:22px;margin-top:26px}
+.trip{background:var(--card);border-radius:22px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+.trip:hover{transform:translateY(-4px);box-shadow:0 20px 40px -24px rgba(15,92,99,.6)}
+.trip .art{aspect-ratio:16/10;position:relative}
+.tag{position:absolute;top:12px;left:12px;background:#fff;color:#1f2a2b;border-radius:999px;padding:3px 12px;font-weight:700;font-size:14px}
+.tag.Active{background:var(--coral);color:#fff}.tag.Easy{background:var(--mango);color:#2b1a00}.tag.Relaxed{background:#e6f4f1;color:#0f5c63}
+.days{position:absolute;bottom:12px;right:12px;background:rgba(11,66,72,.88);color:#fff;border-radius:10px;padding:2px 10px;font-weight:600;font-size:14px}
+.trip .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.trip .reg{color:var(--soft);font-size:15px;margin:0}
+.trip h3{margin:0;font-size:21px}
+.facts{display:flex;flex-wrap:wrap;gap:6px}
+.facts span{background:var(--tint);border-radius:8px;padding:2px 9px;font-size:14px;font-weight:600}
+.trip .foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.price small{display:block;color:var(--soft);font-size:13px}
+.price b{font:800 22px "Baloo 2",sans-serif;color:var(--teal2)}
+.empty{padding:40px;text-align:center;background:var(--tint);border-radius:20px;margin-top:24px}
+.note{font-size:14px;color:var(--soft)}
+/* teal band */
+.teal{background:var(--teal);color:#f2fbf9}
+.teal .lead{color:#d4ecea}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px;margin-top:30px;counter-reset:s}
+.step{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:20px;padding:20px}
+.step svg{width:44px;height:44px;margin-bottom:10px}
+.step h3{font-size:20px}
+.step p{margin:0;color:#d4ecea;font-size:16px}
+/* why */
+.why{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:center}
+@media(max-width:860px){.why{grid-template-columns:minmax(0,1fr)}}
+.reasons{display:grid;gap:14px}
+.reason{display:grid;grid-template-columns:56px minmax(0,1fr);gap:14px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.reason .ic{width:56px;height:56px;border-radius:16px;background:var(--tint);display:grid;place-items:center}
+.reason .ic svg{width:34px;height:34px}
+.reason h3{font-size:19px;margin-bottom:2px}
+.reason p{margin:0;color:var(--soft);font-size:16px}
+/* van */
+.vanbox{background:var(--tint);border-radius:28px;padding:clamp(18px,3vw,34px)}
+.seat-legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px;font-size:15px}
+.seat-legend i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:6px;vertical-align:-2px}
+/* departures */
+.deps{display:grid;gap:10px;margin-top:24px}
+.dep{display:grid;grid-template-columns:110px minmax(0,1fr) minmax(0,220px) auto;gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 18px}
+@media(max-width:760px){.dep{grid-template-columns:minmax(0,1fr) auto}.dep .seats{grid-column:1/-1}.dep .when{grid-column:1/-1}}
+.when b{display:block;font:800 22px "Baloo 2",sans-serif;color:var(--teal2);line-height:1}
+.when{font-size:14px;color:var(--soft)}
+.dep h3{font-size:19px;margin:0}
+.bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--mango);border-radius:99px}
+.seats small{font-size:14px;color:var(--soft)}
+/* story + founder */
+.split{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,60px);align-items:center}
+@media(max-width:860px){.split{grid-template-columns:minmax(0,1fr)}}
+.quote{background:var(--mango);color:#2b1a00;border-radius:28px;padding:clamp(22px,3vw,36px)}
+.quote p{font:600 clamp(20px,2.2vw,26px)/1.35 "Baloo 2",sans-serif}
+.storywall{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.storywall div{border-radius:16px;overflow:hidden;aspect-ratio:1}
+/* enquiry */
+.enq{background:var(--deep);color:#f2fbf9}
+.enq .lead{color:#cfe5e2}
+.form{background:var(--card);color:var(--ink);border-radius:24px;padding:clamp(18px,3vw,30px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.form .full{grid-column:1/-1}
+@media(max-width:620px){.form{grid-template-columns:minmax(0,1fr)}}
+.contact-list{display:grid;gap:12px;margin-top:20px}
+.contact-list a,.contact-list div{display:flex;gap:12px;align-items:center;text-decoration:none;font-size:18px}
+.contact-list svg{width:28px;height:28px;flex:none}
+.out{grid-column:1/-1;background:var(--tint);border-radius:16px;padding:16px;display:none}
+.out.show{display:block}
+.out pre{white-space:pre-wrap;font:15px/1.5 Mukta,sans-serif;margin:8px 0 12px}
+/* faq */
+details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:4px 18px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:700;font-size:18px;padding:12px 0;min-height:44px}
+details p{color:var(--soft)}
+/* partner */
+.partner{display:flex;flex-wrap:wrap;gap:16px 30px;align-items:center;justify-content:space-between;background:var(--tint);border-radius:28px;padding:clamp(22px,3vw,40px)}
+/* footer */
+footer{background:#08282b;color:#cfe5e2;padding:48px max(5vw,16px) 90px;font-size:16px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:28px}
+@media(max-width:760px){footer .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}footer .wrap>div:first-child{grid-column:1/-1}}
+footer h4{color:#fff;font-size:18px}
+footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+footer a{text-decoration:none}
+footer a:hover{text-decoration:underline}
+.fine{max-width:1240px;margin:28px auto 0;border-top:1px solid #1e4a4d;padding-top:16px;font-size:14px;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
+.fab{position:fixed;right:18px;bottom:18px;z-index:30;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 24px rgba(0,0,0,.3)}
+.fab svg{width:34px;height:34px}
+/* dialog */
+dialog{border:0;padding:0;border-radius:26px;width:min(920px,calc(100% - 24px));max-height:calc(100% - 24px);background:var(--bg);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.4)}
+dialog::backdrop{background:rgba(6,24,26,.6)}
+.dhead{position:relative;aspect-ratio:16/6;min-height:180px}
+.dhead svg{width:100%;height:100%}
+.close{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#1f2a2b;font-size:24px;cursor:pointer}
+.dbody{padding:clamp(18px,3vw,32px)}
+.qf{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:16px 0}
+.qf div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.qf small{display:block;color:var(--soft);font-size:13px}
+.qf b{font-size:16px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:2px solid var(--line);margin:20px 0 16px}
+.tabs button{all:unset;cursor:pointer;padding:10px 14px;font-weight:700;border-bottom:3px solid transparent;margin-bottom:-2px;min-height:24px}
+.tabs button[aria-selected=true]{border-color:var(--mango);color:var(--teal2)}
+.tabs button:focus-visible{outline:3px solid var(--mango)}
+.tl{list-style:none;margin:0;padding:0;position:relative}
+.tl li{position:relative;padding:0 0 18px 56px}
+.tl li::before{content:"";position:absolute;left:21px;top:40px;bottom:0;width:2px;background:var(--line)}
+.tl li:last-child::before{display:none}
+.tl .n{position:absolute;left:0;top:0;width:44px;height:44px;border-radius:14px;background:var(--teal);color:#fff;display:grid;place-items:center;font:800 15px "Baloo 2",sans-serif;line-height:1;text-align:center}
+.tl h4{font-size:18px;margin:8px 0 2px}
+.tl p{margin:0;color:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:15px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.cols ul{margin:0;padding-left:20px}
+.calc{background:var(--tint);border-radius:18px;padding:16px;margin-top:20px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.3fr);gap:12px;align-items:end}
+@media(max-width:700px){.calc{grid-template-columns:repeat(3,minmax(0,1fr))}.calc .tot{grid-column:1/-1}}
+.tot b{font:800 30px "Baloo 2",sans-serif;color:var(--teal2);display:block;line-height:1}
+.gal{position:relative;margin-bottom:6px}
+.gal .rail{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:0}
+.gal .rail::-webkit-scrollbar{display:none}
+.gal figure{margin:0;flex:0 0 100%;scroll-snap-align:center;position:relative;aspect-ratio:16/8;background:var(--tint)}
+.gal img{width:100%;height:100%;object-fit:cover}
+.gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 16px 10px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.6));font-weight:600}
+.gal .nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#1f2a2b;font-size:22px;cursor:pointer;z-index:2}
+.gal .prev{left:10px}.gal .next{right:10px}
+.thumbs{display:flex;gap:8px;padding:10px 12px;overflow-x:auto;background:var(--bg)}
+.thumbs button{all:unset;cursor:pointer;flex:0 0 76px;height:52px;border-radius:10px;overflow:hidden;border:3px solid transparent;opacity:.7}
+.thumbs button[aria-current=true]{border-color:var(--mango);opacity:1}
+.thumbs button:focus-visible{outline:3px solid var(--mango)}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.credit{font-size:13px;color:var(--soft);padding:0 14px 6px}
+.trip .art{overflow:hidden}.card-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pcount{position:absolute;bottom:12px;left:12px;background:rgba(11,66,72,.88);color:#fff;border-radius:10px;padding:2px 10px;font-weight:600;font-size:14px}
+.credits{columns:2 280px;font-size:14px;margin:0;padding-left:18px}
+.dact{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+</style>
+</head>
+<body>
+<div class="top">
+  <span>Family group trips from Ghaziabad, Delhi and Noida</span>
+  <span><a href="tel:+919990835910">+91 99908 35910</a> · <a href="tel:+918851919484">+91 88519 19484</a></span>
+</div>
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="logo" href="#home"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#0f5c63"/><path d="M6 27c5-9 9-13 14-13s9 4 14 13z" fill="#f4a62a"/><circle cx="27" cy="12" r="4" fill="#fff3d6"/><path d="M6 29h28" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 3"/></svg><span class="brand">Kahaani Trails</span></a>
+    <div class="links"><a href="#trips">Trips</a><a href="#upcoming">Upcoming</a><a href="#how">How it works</a><a href="#about">About</a><a href="#faq">FAQs</a><a href="#contact">Contact</a></div>
+    <a class="btn b-mango" href="#contact">Plan our trip</a>
+  </div>
+</nav>
+
+<main id="home">
+<section class="band hero">
+  <div class="wrap">
+    <div>
+      <span class="pill"><span class="dot"></span>Fixed departures for 3 to 4 families</span>
+      <h1>Road trips planned around your kids, shared with the families you love</h1>
+      <p class="lead">Gather 3 or 4 families, hop into one Tempo Traveller from Ghaziabad, Delhi or Noida, and let us handle the hotels, food stops, sightseeing and every little detail.</p>
+      <div class="ctas"><a class="btn b-mango" href="#trips">Explore family trips</a><a class="btn b-ghost" href="#contact">Hold our seats</a></div>
+      <p class="note" style="color:inherit;opacity:.8">No payment needed to hold seats. Pickup from Raj Nagar Extension, Delhi and Noida.</p>
+    </div>
+    <div class="scene" id="heroArt" aria-label="Illustration of a family Tempo Traveller on a mountain road at golden hour" role="img"></div>
+  </div>
+  <div class="wrap fw">
+    <form class="finder" id="finder" aria-label="Find a trip">
+      <div><label for="fMood">What's your family into?</label>
+        <select id="fMood"><option value="">Anything</option></select></div>
+      <div><label for="fAge">Youngest child's age</label>
+        <select id="fAge"><option value="">Any age</option><option value="2">2 years</option><option value="3">3 years</option><option value="4">4 years</option><option value="5">5 years</option><option value="6">6 years</option><option value="8">8 years</option><option value="10">10+ years</option></select></div>
+      <div><label for="fMonth">When do you want to go?</label>
+        <select id="fMonth"><option value="">Any month</option></select></div>
+      <button class="btn b-teal" type="submit">Show trips</button>
+    </form>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="moodT">
+  <div class="wrap">
+    <h2 id="moodT">What's your family into?</h2>
+    <p class="lead">Pick a mood and we'll show the trips that fit. Every trip is paced for children, with short walks, food stops and early nights.</p>
+    <div class="moods" id="moods"></div>
+  </div>
+</section>
+
+<section class="band" id="trips" aria-labelledby="tripsT" style="padding-top:0">
+  <div class="wrap">
+    <div class="trips-head">
+      <div><h2 id="tripsT">Popular family trips</h2><p class="lead" style="margin:0">Handpicked routes, no planning required. Just pack snacks and show up.</p></div>
+      <div><span class="count" id="count"></span> <button class="btn b-ghost" id="clear" type="button" style="min-height:44px;padding:6px 16px;margin-left:8px">Clear filters</button></div>
+    </div>
+    <div class="grid" id="grid"></div>
+    <p class="note" style="margin-top:18px">Prices are starting estimates per adult on twin sharing, to be confirmed at booking. Children under 5 travel free without a bed.</p>
+  </div>
+</section>
+
+<section class="band teal" id="how" aria-labelledby="howT">
+  <div class="wrap">
+    <h2 id="howT">How a family group trip works</h2>
+    <p class="lead">Travel with friends you already know, or join other families on a fixed departure. Either way, it's one van, one captain and one happy gang of kids.</p>
+    <div class="steps" id="steps"></div>
+  </div>
+</section>
+
+<section class="band" id="about" aria-labelledby="whyT">
+  <div class="wrap why">
+    <div>
+      <h2 id="whyT">Why families travel with us</h2>
+      <p class="lead">Because a holiday with kids should feel like a holiday for the parents too.</p>
+      <div class="reasons" id="reasons"></div>
+    </div>
+    <div class="vanbox">
+      <h3>Your family's van</h3>
+      <p class="note" style="font-size:16px">A 20 to 26-seater Tempo Traveller, laid out so families sit together and there's always a spare seat for a sleepy child.</p>
+      <div id="vanArt" role="img" aria-label="Seat plan of a Tempo Traveller with four families seated together"></div>
+      <div class="seat-legend" id="legend"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="upcoming" aria-labelledby="upT" style="background:var(--tint)">
+  <div class="wrap">
+    <h2 id="upT">Seats in the next departures are filling</h2>
+    <p class="lead">Each departure takes up to 4 families. Hold your family's seats with no payment and confirm within 7 days.</p>
+    <div class="deps" id="deps"></div>
+    <p class="note" style="margin-top:12px">Sample departure dates for preview. Real dates will be announced before launch.</p>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="storyT">
+  <div class="wrap split">
+    <div>
+      <h2 id="storyT">Every trip becomes a family kahaani</h2>
+      <p class="lead">Kahaani means story. The road songs, the first snowball, the camel that wouldn't sit down: those are the stories your kids will tell for years. We bring a photographer on selected departures so the grown-ups can be in the pictures too.</p>
+      <div class="quote"><p>"I started this because planning a trip for four families used to take us weeks of calls and spreadsheets. Now you just choose a story and come along."</p><span>Richa Singh, founder, Ghaziabad</span></div>
+      <p class="note" style="margin-top:14px">Reviews from our first families will appear here after the first departures.</p>
+    </div>
+    <div class="storywall" id="wall" aria-hidden="true"></div>
+  </div>
+</section>
+
+<section class="band enq" id="contact" aria-labelledby="enqT">
+  <div class="wrap split" style="align-items:start">
+    <div>
+      <h2 id="enqT">Tell us about your group</h2>
+      <p class="lead">Fill this in and we'll prepare your WhatsApp message. Richa or the team will call you back with dates, hotels and a price for your families.</p>
+      <div class="contact-list">
+        <a href="https://wa.me/919990835910"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#25d366"/><path d="M9 23l1.2-3.6A7.5 7.5 0 1 1 13 22z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>WhatsApp +91 99908 35910</a>
+        <a href="tel:+918851919484"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#f4a62a"/><path d="M11 9h3l1.5 4-2 1.2a9 9 0 0 0 4.3 4.3L19 16.5l4 1.5v3a2 2 0 0 1-2 2A13 13 0 0 1 9 11a2 2 0 0 1 2-2z" fill="#2b1a00"/></svg>Call +91 88519 19484</a>
+        <div><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#ef6f5e"/><path d="M16 7a6 6 0 0 0-6 6c0 5 6 12 6 12s6-7 6-12a6 6 0 0 0-6-6z" fill="#fff"/><circle cx="16" cy="13" r="2.2" fill="#ef6f5e"/></svg>Ghaziabad, Uttar Pradesh</div>
+      </div>
+    </div>
+    <form class="form" id="enq">
+      <div><label for="eName">Your name</label><input id="eName" required autocomplete="name"></div>
+      <div><label for="ePhone">Phone (WhatsApp)</label><input id="ePhone" required inputmode="tel" autocomplete="tel"></div>
+      <div><label for="eTrip">Trip</label><select id="eTrip"><option value="">Help us choose</option></select></div>
+      <div><label for="eMonth">Month</label><select id="eMonth"><option value="">Flexible</option></select></div>
+      <div><label for="eFam">Number of families</label><select id="eFam"><option>1 (join a group)</option><option>2</option><option selected>3</option><option>4</option></select></div>
+      <div><label for="ePick">Pickup point</label><select id="ePick"><option>Raj Nagar Extension</option><option>Delhi</option><option>Noida</option></select></div>
+      <div><label for="eAdults">Adults in total</label><input id="eAdults" type="number" min="1" max="30" value="8"></div>
+      <div><label for="eKids">Children's ages</label><input id="eKids" placeholder="e.g. 3, 6, 9, 12"></div>
+      <div class="full"><label for="eNote">Anything we should know?</label><textarea id="eNote" placeholder="Grandparents joining, Jain food, motion sickness, a birthday on the trip..."></textarea></div>
+      <div class="full"><button class="btn b-mango" type="submit">Prepare my WhatsApp message</button></div>
+      <div class="out" id="out" aria-live="polite"><b>Your message is ready</b><pre id="msg"></pre>
+        <div class="ctas" style="margin:0"><a class="btn b-wa" id="waLink" href="https://wa.me/919990835910">Send on WhatsApp</a><button class="btn b-ghost" type="button" id="copy">Copy message</button></div></div>
+    </form>
+  </div>
+</section>
+
+<section class="band" id="faq" aria-labelledby="faqT">
+  <div class="wrap split" style="align-items:start">
+    <div>
+      <h2 id="faqT">Questions parents ask</h2>
+      <p class="lead">Still unsure? WhatsApp us; a real person answers, usually the same day.</p>
+    </div>
+    <div id="faqs"></div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap partner">
+    <div><h2 style="font-size:clamp(24px,3vw,34px)">Run a family-friendly stay or a Tempo Traveller fleet?</h2><p class="lead" style="margin:0">We're building a small network of homestays, hotels and drivers who love hosting families. Let's talk.</p></div>
+    <a class="btn b-teal" href="https://wa.me/919990835910">Partner with us</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><a class="logo" href="#home" style="color:#fff"><span class="brand">Kahaani Trails</span></a><p style="margin-top:10px">Family group road trips from Ghaziabad, Delhi and Noida, planned around children and shared with friends.</p></div>
+    <div><h4>Trips</h4><ul id="fTrips"></ul></div>
+    <div><h4>Company</h4><ul><li><a href="#about">About us</a></li><li><a href="#how">How it works</a></li><li><a href="#upcoming">Upcoming departures</a></li><li><a href="#faq">FAQs</a></li></ul></div>
+    <div><h4>Contact</h4><ul><li><a href="https://wa.me/919990835910">WhatsApp +91 99908 35910</a></li><li><a href="tel:+918851919484">+91 88519 19484</a></li><li>Ghaziabad, Uttar Pradesh</li></ul></div>
+  </div>
+  <details style="max-width:1240px;margin:24px auto 0;background:transparent;border-color:#1e4a4d"><summary style="color:#fff;font-size:16px">Photo credits</summary><ul class="credits" id="credits"></ul><p style="font-size:13px">Photos from Wikimedia Commons under Creative Commons licences. Trips without photos yet show illustrations.</p></details>
+  <div class="fine"><span>© 2027 <span class="brand">Kahaani Trails</span></span><span>Privacy policy · Terms · Refund policy · Child safety guidelines</span></div>
+</footer>
+<a class="fab" href="https://wa.me/919990835910" aria-label="Chat on WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 26l1.6-4.8A9.5 9.5 0 1 1 12 24.4z" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/><path d="M12.5 11.5c.5-1 1.5-1 2 0l.8 1.8-1 1.2a6 6 0 0 0 3.2 3.2l1.2-1 1.8.8c1 .5 1 1.5 0 2-2 1.4-5 .4-7.3-2.2-1.8-2-2.4-4.4-.7-5.8z" fill="#fff"/></svg></a>
+
+<dialog id="dlg" aria-labelledby="dTitle"></dialog>
+
+<script>
+{
+const BRAND='Kahaani Trails';
+const WA='919990835910';
+const T=[{"id":"jodhpur-jaisalmer","name":"Golden Desert: Jodhpur & Jaisalmer","region":"Rajasthan","mood":"desert","days":7,"nights":6,"level":"Easy","ages":"4+","maxDrive":"8 h","altitude":"","season":"Oct to Mar","price":21999,"tagline":"Blue-city forts, a golden fort you can live inside, and a night in a desert camp under the stars.","kidsLove":"Camel rides on the Sam dunes, the zipline over Mehrangarh (older kids), and a haunted village to explore.","nearby":["Pushkar Lake","Mehrangarh Fort","Jaswant Thada","Rao Jodha Desert Rock Park","Umaid Bhawan Museum","Sonar Qila","Patwon ki Haveli","Gadisar Lake","Kuldhara village","Sam Sand Dunes","Junagarh Fort, Bikaner"],"plan":[["Ghaziabad to Pushkar (about 8 h)","Morning pickup, breakfast on the highway, evening walk around Pushkar Lake and the ghats."],["Pushkar to Jodhpur (about 4 h)","Drive to the Blue City, evening at the Clock Tower market with makhaniya lassi."],["Jodhpur","Mehrangarh Fort with audio guide, optional zipline for older kids, Jaswant Thada, Rao Jodha Desert Rock Park, Umaid Bhawan museum."],["Jodhpur to Jaisalmer (about 5 h)","Desert highway drive, sunset boat ride on Gadisar Lake."],["Jaisalmer and Sam dunes","Sonar Qila and Patwon ki Haveli in the morning, Kuldhara abandoned village, then camel and jeep rides at Sam. Folk music, dinner and a night in a desert camp."],["Jaisalmer to Bikaner (about 5 h)","Junagarh Fort, Bikaneri bhujia tasting, rest at the hotel."],["Bikaner to Ghaziabad (about 8 h)","Morning departure, drop at your pickup point by evening."]],"months":[10,11,12,1,2,3]},{"id":"amritsar","name":"Golden Temple & Wagah: Amritsar","region":"Punjab","mood":"heritage","days":4,"nights":3,"level":"Relaxed","ages":"5+","maxDrive":"8 h","altitude":"","season":"Oct to Mar","price":10999,"tagline":"Langar seva, the Wagah border ceremony and a day of village life in Punjab.","kidsLove":"Helping roll rotis in the langar, the cheering crowds at Wagah, and tractor rides at Sadda Pind.","nearby":["Golden Temple","Jallianwala Bagh","Partition Museum","Wagah-Attari border","Gobindgarh Fort","Sadda Pind","Durgiana Temple"],"plan":[["Ghaziabad to Amritsar (about 8 h)","Parathas at Murthal on the way, check in, night visit to the Golden Temple when it is lit up."],["Golden Temple and Wagah","Morning darshan and langar seva, Jallianwala Bagh, Partition Museum, then the Beating Retreat ceremony at Wagah."],["Gobindgarh Fort and Sadda Pind","Fort museum and evening light show, afternoon village experience with folk dance, tractor rides and Punjabi food."],["Amritsar to Ghaziabad (about 8 h)","Amritsari kulcha breakfast, drive home."]],"months":[10,11,12,1,2,3]},{"id":"manali-sissu","name":"Snow & Tunnel: Manali, Sissu & Koksar","region":"Himachal Pradesh","mood":"snow","days":7,"nights":6,"level":"Easy","ages":"4+","maxDrive":"9 h","altitude":"Koksar about 3,150 m","season":"Oct to Jun (snow Dec to Mar)","price":18999,"tagline":"Through the Atal Tunnel to frozen waterfalls and snow fields in Lahaul.","kidsLove":"The long Atal Tunnel, snow play at Solang and Koksar, and soaking in the Vashisht hot springs.","nearby":["Pandoh Dam","Hadimba Temple","Van Vihar","Vashisht hot springs","Old Manali","Solang Valley","Atal Tunnel","Sissu waterfall and lake","Koksar","Naggar Castle","Roerich Art Gallery","Kullu river rafting"],"plan":[["Ghaziabad to Mandi (about 9 h)","Long but easy day, stops every 2 hours, overnight in Mandi to split the drive for the kids."],["Mandi to Manali (about 4 h)","Pandoh Dam and the Beas gorge, check in, evening on Mall Road."],["Manali local","Hadimba Temple, Van Vihar, Vashisht hot springs and an Old Manali cafe lunch."],["Solang, Atal Tunnel, Sissu and Koksar","Snow suits on hire, through the Atal Tunnel to Sissu waterfall and lake, snow play at Koksar, back to Manali."],["Naggar and Jana","Naggar Castle, Roerich Art Gallery, Himachali lunch in Jana village by the waterfall."],["Manali to Mandi via Kullu (about 4 h)","Gentle river rafting at Kullu for kids above the operator's age limit, Kullu shawl factory, overnight in Mandi."],["Mandi to Ghaziabad (about 9 h)","Early start, home by evening."]],"months":[10,11,12,1,2,3,4,5,6]},{"id":"shimla-narkanda","name":"Apple Country: Chail, Shimla, Theog & Narkanda","region":"Himachal Pradesh","mood":"mountains","days":6,"nights":5,"level":"Easy","ages":"3+","maxDrive":"9 h","altitude":"Narkanda about 2,700 m","season":"All year (snow Dec to Feb, apples Aug to Oct)","price":15999,"tagline":"A palace in the pines, the Queen of Hills, and apple orchards above the clouds.","kidsLove":"The world's highest cricket ground, the Jakhu ropeway, yaks at Kufri and picking apples in season.","nearby":["Chail Palace","Chail cricket ground","Kali ka Tibba","Sadhupul","The Ridge and Mall Road","Jakhu ropeway","Viceregal Lodge","Kufri","Theog","Hatu Peak","Tannu Jubbar Lake","Thanedar orchards"],"plan":[["Ghaziabad to Chail (about 7 h)","Via Kandaghat, check in, evening on the Chail Palace lawns."],["Chail to Shimla (about 2 h)","Highest cricket ground, Kali ka Tibba view, picnic by the river at Sadhupul, evening drive to Shimla."],["Shimla","The Ridge, Christ Church, Jakhu ropeway, Viceregal Lodge and Mall Road."],["Shimla to Narkanda via Kufri and Theog (about 3 h)","Yak and pony rides at Kufri, tea stop in Theog, check in at Narkanda."],["Narkanda","Hatu Peak temple and view, Tannu Jubbar lake, Thanedar apple orchards; skiing lessons in winter."],["Narkanda to Ghaziabad (about 9 h)","Early start, home by evening."]],"months":[1,2,3,4,5,6,7,8,9,10,11,12]},{"id":"jibhi","name":"Hidden Himachal: Jibhi, Shoja & Shangarh","region":"Himachal Pradesh","mood":"mountains","days":7,"nights":6,"level":"Active","ages":"6+","maxDrive":"12 h","altitude":"Jalori Pass about 3,120 m","season":"Mar to Jun, Sep to Nov","price":16999,"tagline":"Wooden villages, a forest lake and a meadow that looks like a painting.","kidsLove":"Treehouse stays, splashing in Jibhi waterfall, and running free on the Shangarh meadow.","nearby":["Jibhi waterfall","Chehni Kothi","Shoja","Jalori Pass","Serolsar Lake","Shangarh meadow","Shangchul Mahadev Temple","Tirthan Valley","Great Himalayan National Park gate"],"plan":[["Ghaziabad to Mandi (about 9 h)","Overnight in Mandi to break the drive."],["Mandi to Jibhi (about 3 h)","Through the Aut tunnel into the Banjar valley, afternoon at Jibhi waterfall."],["Jibhi and Chehni Kothi","Short village walk to the Chehni Kothi tower, stream play and a bonfire night."],["Shoja, Jalori Pass and Serolsar Lake","Drive up to Jalori, forest walk to Serolsar Lake (about 5 km each way, ponies on request), tea in Shoja."],["Shangarh","Day trip to the Shangarh meadow and Shangchul Mahadev Temple, picnic lunch."],["Tirthan Valley","Riverside day, trout lunch, short walk at the national park gate."],["Jibhi to Ghaziabad (about 12 h)","Early start with planned breaks, home late evening."]],"months":[3,4,5,6,9,10,11]},{"id":"udaipur-chittorgarh","name":"Lakes & Forts: Udaipur & Chittorgarh","region":"Rajasthan","mood":"heritage","days":7,"nights":6,"level":"Relaxed","ages":"3+","maxDrive":"7 h","altitude":"","season":"Oct to Mar","price":19999,"tagline":"India's greatest fort, the City of Lakes and the world's second-longest wall.","kidsLove":"Boat rides on Lake Pichola, the puppet and dance show at Bagore ki Haveli, and walking the Kumbhalgarh wall.","nearby":["Ana Sagar Lake, Ajmer","Chittorgarh Fort","Vijay Stambh","City Palace","Lake Pichola","Bagore ki Haveli","Fateh Sagar Lake","Saheliyon ki Bari","Sajjangarh Biological Park","Kumbhalgarh Fort","Chokhi Dhani, Jaipur"],"plan":[["Ghaziabad to Ajmer (about 7 h)","Evening by Ana Sagar Lake."],["Ajmer to Chittorgarh (about 3 h)","Chittorgarh Fort, Vijay Stambh, Padmini's palace and the light and sound show."],["Chittorgarh to Udaipur (about 2 h)","Fateh Sagar boating, Saheliyon ki Bari gardens."],["Udaipur","City Palace, sunset boat on Lake Pichola, Dharohar dance and puppet show at Bagore ki Haveli."],["Kumbhalgarh day trip (about 2 h each way)","Walk a stretch of the great wall, fort light show, back to Udaipur."],["Udaipur to Jaipur (about 7 h)","Evening at Chokhi Dhani for food, puppets and camel rides."],["Jaipur to Ghaziabad (about 6 h)","Home by evening."]],"months":[10,11,12,1,2,3]},{"id":"rishikesh-mussoorie-chakrata","name":"River to Ridge: Rishikesh, Mussoorie & Chakrata","region":"Uttarakhand","mood":"adventure","days":7,"nights":6,"level":"Active","ages":"6+","maxDrive":"8 h","altitude":"Chakrata about 2,100 m","season":"Sep to Jun","price":16999,"tagline":"Ganga aarti and rafting, a classic hill station, then the quiet cantonment forests of Chakrata.","kidsLove":"Rafting and river beaches, the Gun Hill ropeway, and swimming under Tiger Falls.","nearby":["Triveni Ghat aarti","Ram Jhula","Beatles Ashram","Shivpuri rafting","Gun Hill","Kempty Falls","Landour","Lal Tibba","Tiger Falls","Deoban","Chilmiri Neck","Lakhamandal Temple"],"plan":[["Ghaziabad to Rishikesh (about 6 h)","Riverside stay, evening Ganga Aarti."],["Rishikesh","Family rafting stretch for kids above the operator's age limit, river beach for younger ones, Ram Jhula and Beatles Ashram."],["Rishikesh to Mussoorie (about 3 h)","Gun Hill ropeway and Mall Road."],["Mussoorie","Kempty Falls, Landour bakery walk, Lal Tibba view."],["Mussoorie to Chakrata (about 3 h)","Across the Yamuna bridge, afternoon swim and picnic at Tiger Falls."],["Chakrata","Deoban forest viewpoint and Chilmiri Neck sunset."],["Chakrata to Ghaziabad (about 8 h)","Stop at Lakhamandal Temple, home by evening."]],"months":[9,10,11,12,1,2,3,4,5,6]},{"id":"tehri-gangotri","name":"Source of the Ganga: Tehri, Uttarkashi, Harsil & Gangotri","region":"Uttarakhand","mood":"spiritual","days":7,"nights":6,"level":"Easy","ages":"5+","maxDrive":"7 h","altitude":"Gangotri about 3,100 m","season":"May to Jun, Sep to Oct","price":19999,"tagline":"A giant mountain lake, apple-valley Harsil and the Gangotri temple.","kidsLove":"Jet boats on Tehri Lake, the hot springs at Gangnani, and the icy Bhagirathi at Harsil.","nearby":["Tehri Lake","Koti Colony viewpoint","Kashi Vishwanath Temple, Uttarkashi","Nehru Institute of Mountaineering museum","Gangnani hot springs","Harsil apple orchards","Mukhba village","Gangotri Temple","Surya Kund"],"plan":[["Ghaziabad to Rishikesh (about 6 h)","Evening Ganga Aarti."],["Rishikesh to Tehri (about 3 h)","Boating and water sports on Tehri Lake, sunset at Koti Colony."],["Tehri to Uttarkashi (about 3 h)","Kashi Vishwanath Temple and the mountaineering institute museum."],["Uttarkashi to Harsil (about 4 h)","Hot springs at Gangnani on the way, evening by the Bhagirathi in the apple orchards."],["Gangotri","Morning darshan at Gangotri Temple and Surya Kund, afternoon visit to Mukhba village."],["Harsil to Chamba (about 6 h)","Downhill drive, overnight near New Tehri."],["Chamba to Ghaziabad (about 7 h)","Home by evening."]],"months":[5,6,9,10]},{"id":"badrinath-chopta","name":"Temples & Meadows: Badrinath, Chopta & Tungnath","region":"Uttarakhand","mood":"spiritual","days":8,"nights":7,"level":"Active","ages":"8+","maxDrive":"7 h","altitude":"Tungnath about 3,680 m","season":"May to Jun, Sep to Oct","price":22999,"tagline":"Badrinath darshan, the last village before Tibet, and the world's highest Shiva temple.","kidsLove":"Crossing Bhim Pul at Mana, ponies on the Tungnath trail, and the mirror lake at Deoria Tal.","nearby":["Devprayag sangam","Rudraprayag","Badrinath Temple","Tapt Kund","Mana village","Bhim Pul","Vyas Gufa","Chopta meadows","Tungnath Temple","Chandrashila","Deoria Tal","Sari village"],"plan":[["Ghaziabad to Rishikesh (about 6 h)","Evening Ganga Aarti."],["Rishikesh to Pipalkoti (about 7 h)","Devprayag sangam and Rudraprayag on the way."],["Pipalkoti to Badrinath (about 3 h)","Badrinath darshan, Tapt Kund and evening aarti."],["Mana village, then Chopta (about 6 h)","Bhim Pul and Vyas Gufa at Mana, then drive to Chopta."],["Tungnath","Trek to Tungnath Temple (about 3.5 km, ponies available), Chandrashila for older kids."],["Deoria Tal","Short forest walk (about 2.5 km) to the lake, overnight at Sari village."],["Sari to Rishikesh (about 7 h)","Downhill drive, rest evening."],["Rishikesh to Ghaziabad (about 6 h)","Home by afternoon."]],"months":[5,6,9,10]},{"id":"nainital-mukteshwar","name":"Lakes & Orchards: Nainital, Bhimtal & Mukteshwar","region":"Uttarakhand","mood":"lakes","days":5,"nights":4,"level":"Relaxed","ages":"2+","maxDrive":"8 h","altitude":"Mukteshwar about 2,300 m","season":"All year","price":13499,"tagline":"Paddle boats on four lakes, a butterfly museum, and orchard views of the Himalaya.","kidsLove":"Paddle boats at Naukuchiatal, the aquarium island in Bhimtal, and the Snow View cable car.","nearby":["Bhimtal Lake and aquarium island","Butterfly research centre","Naukuchiatal","Sattal","Naini Lake","Snow View cable car","Eco Cave Gardens","Naina Devi Temple","Mukteshwar Dham","Chauli ki Jali","Kainchi Dham"],"plan":[["Ghaziabad to Bhimtal (about 7 h)","Lakeside stay, evening walk."],["Bhimtal, Naukuchiatal and Sattal","Boat to the aquarium island, butterfly museum, paddle boats at Naukuchiatal, Sattal picnic."],["Nainital","Naini Lake boating, Snow View cable car, Eco Cave Gardens and Mall Road."],["Mukteshwar (about 1.5 h)","Mukteshwar Dham, Chauli ki Jali view, orchard walk and stargazing."],["Mukteshwar to Ghaziabad (about 8 h)","Stop at Kainchi Dham, home by evening."]],"months":[1,2,3,4,5,6,7,8,9,10,11,12]}];
+const PH={
+ "jodhpur-jaisalmer": [
+  {
+   "f": "images/jodhpur-jaisalmer-1.jpg",
+   "cap": "Jaisalmer Fort's golden sandstone walls",
+   "by": "Clément Bardot",
+   "lic": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Jaisalmer_Fort,_India.jpg"
+  },
+  {
+   "f": "images/jodhpur-jaisalmer-2.jpg",
+   "cap": "Mehrangarh Fort, Jodhpur",
+   "by": "Jakub Hałun",
+   "lic": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:20191210_Mehrangarh_Fort,_Jodhpur_1016_7834.jpg"
+  },
+  {
+   "f": "images/jodhpur-jaisalmer-3.jpg",
+   "cap": "Sunset over the sand dunes near Jaisalmer",
+   "by": "This Photo was taken by Timothy A. Gonsalves.  Feel free to use my photos, but p",
+   "lic": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Sunset_Sand_Dunes_Jaisalmer_Dec14_DSC_6540.jpg"
+  },
+  {
+   "f": "images/jodhpur-jaisalmer-4.jpg",
+   "cap": "Carved windows of Mehrangarh Fort",
+   "by": "Yann (talk)",
+   "lic": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Mehrangarh_Fort_2,_Jodhpur,_Rajasthan,_India.jpg"
+  },
+  {
+   "f": "images/jodhpur-jaisalmer-5.jpg",
+   "cap": "A folk musician playing in the Thar desert",
+   "by": "Ihsanwayfarer",
+   "lic": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Rajasthan_Folk_Music.jpg"
+  }
+ ],
+ "amritsar": [
+  {
+   "f": "images/amritsar-1.jpg",
+   "cap": "The Golden Temple at night",
+   "by": "Marsmux",
+   "lic": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Golden_Temple_nighttime.jpg"
+  },
+  {
+   "f": "images/amritsar-2.jpg",
+   "cap": "The Golden Temple (Harmandir Sahib)",
+   "by": "This picture has been taken by Oleg Yunakov. Contact e-mail: yunakovgmail.com. I",
+   "lic": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Hamandir_Sahib_(Golden_Temple).jpg"
+  },
+  {
+   "f": "images/amritsar-3.jpg",
+   "cap": "The Golden Temple and its sacred pool",
+   "by": "Paulrudd",
+   "lic": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Sikh_pilgrim_at_the_Golden_Temple_(Harmandir_Sahib)_in_Amritsar,_India.jpg"
+  },
+  {
+   "f": "images/amritsar-4.jpg",
+   "cap": "Jallianwala Bagh memorial",
+   "by": "Bijay chaurasia",
+   "lic": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Panorama_of_Jallianwala_Bagh-IMG_6348.jpg"
+  }
+ ],
+ "manali-sissu": [
+  {
+   "f": "images/manali-sissu-1.jpg",
+   "cap": "Snow play at Solang Valley",
+   "by": "Bleezebub",
+   "lic": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Solang_valley_under_snow,_2015.jpg"
+  },
+  {
+   "f": "images/manali-sissu-2.jpg",
+   "cap": "Beas Valley near Manali",
+   "by": "Original:  Biswarup Ganguly\nDerivative work:  UnpetitproleX",
+   "lic": "CC BY 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Beas_Valley_-_Palchan_-_Kullu_2014-05-10_(edit).jpg"
+  },
+  {
+   "f": "images/manali-sissu-3.jpg",
+   "cap": "Mountains and wildflowers near Sissu, Lahaul",
+   "by": "Timothy Gonsalves",
+   "lic": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Wildflowers_Mountains_Sissu_Lahaul_Jul19_D72_10447.jpg"
+  },
+  {
+   "f": "images/manali-sissu-4.jpg",
+   "cap": "The road near the Atal Tunnel, Rohtang",
+   "by": "Jagseer S Sidhu",
+   "lic": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Atal_Tunnel_01_(cropped).jpg"
+  },
+  {
+   "f": "images/manali-sissu-5.jpg",
+   "cap": "Hidimba Devi Temple, Manali",
+   "by": "Ganesh Mohan T",
+   "lic": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Hidimba_Devi_Temple,_Dhungri_Manali_3.jpg"
+  }
+ ],
+ "shimla-narkanda": [
+  {
+   "f": "images/shimla-narkanda-1.jpg",
+   "cap": "Snowfall in Shimla",
+   "by": "UnpetitproleX",
+   "lic": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Longwood_(Shimla).jpg"
+  },
+  {
+   "f": "images/shimla-narkanda-2.jpg",
+   "cap": "Snowy hillside homes, Narkanda",
+   "by": "Gv3101992",
+   "lic": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Narkanda_India1.jpg"
+  },
+  {
+   "f": "images/shimla-narkanda-3.jpg",
+   "cap": "Shimla town on its hillside",
+   "by": "Navneet Sharma",
+   "lic": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Cityscape_of_Shimla.jpg"
+  },
+  {
+   "f": "images/shimla-narkanda-4.jpg",
+   "cap": "The palace at Chail",
+   "by": "Shubhankar Sakalkale",
+   "lic": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:The_Palace_at_Chail_near_Shimla.jpg"
+  },
+  {
+   "f": "images/shimla-narkanda-5.jpg",
+   "cap": "Himalayan peaks seen from Narkanda",
+   "by": "Ashish Gupta from Noida, India",
+   "lic": "CC BY 2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Narkanda_DSC_5958_(22095899772).jpg"
+  }
+ ],
+ "jibhi": [
+  {
+   "f": "images/jibhi-1.jpg",
+   "cap": "Jalori Pass meadow and forest",
+   "by": "Manish57335",
+   "lic": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Jalori_Pass.jpg"
+  },
+  {
+   "f": "images/jibhi-2.jpg",
+   "cap": "Camping at Jalori Pass",
+   "by": "Manish57335",
+   "lic": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Camping_at_Jalori_pass.jpg"
+  },
+  {
+   "f": "images/jibhi-3.jpg",
+   "cap": "Jibhi waterfall gate",
+   "by": "Rohan Pinto",
+   "lic": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Jibhi_Waterfall_Gate.jpg"
+  }
+ ]
+};
+T.forEach(t=>t.photos=PH[t.id]||[]);
+const MOODS={snow:['Snow & tunnels','First snow, ropeways and hot springs'],mountains:['Mountains & orchards','Pine forests, meadows and apple valleys'],desert:['Desert & forts','Dunes, camels and golden forts'],heritage:['Forts & heritage','Palaces, lakes and living history'],spiritual:['Temples & the Ganga','Char Dham shrines and high meadows'],lakes:['Lakes & boats','Paddle boats and easy hill walks'],adventure:['River & adventure','Rafting, waterfalls and campfires']};
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rupee=n=>'₹'+Number(n).toLocaleString('en-IN');
+document.querySelectorAll('.brand').forEach(e=>e.textContent=BRAND);
+
+/* ---------- illustration ---------- */
+let uid=0;
+const P={
+ snow:{sky:['#a9d3ee','#eaf5fb'],sun:'#fff7e0',far:'#c9dcec',mid:'#eef4fa',near:'#ffffff',sh:'#b7cde0',tree:'#2f6b5a'},
+ mountains:{sky:['#ffc98a','#ffe9c7'],sun:'#fff3d1',far:'#9fb8c9',mid:'#5f9a83',near:'#3f7a5e',sh:'#2e5f48',tree:'#24513d'},
+ desert:{sky:['#ffb65c','#ffe3ae'],sun:'#fff1c9',far:'#e9a86a',mid:'#f3c27c',near:'#f7d398',sh:'#d99a55',tree:'#8a5a2b'},
+ heritage:{sky:['#ff9f87','#ffd9b8'],sun:'#fff0d6',far:'#e7a3a0',mid:'#f0b98a',near:'#f6d3a2',sh:'#cf8f5a',tree:'#6a7f3a'},
+ spiritual:{sky:['#ffbe7a','#fde4c0'],sun:'#fff5dd',far:'#a8b6d6',mid:'#7d93b8',near:'#5a7a6a',sh:'#3f5c4f',tree:'#2d4c3c'},
+ lakes:{sky:['#9fd8d2','#e6f6f2'],sun:'#fffbe8',far:'#9cc2c8',mid:'#5f9e8e',near:'#3f8070',sh:'#2c6455',tree:'#235245'},
+ adventure:{sky:['#8fd0e6','#e2f4f7'],sun:'#fffbe8',far:'#a6c4b8',mid:'#6ea482',near:'#4f8a66',sh:'#356b4c',tree:'#28553c'}
+};
+function ridge(w,h,base,amp,seed,n){let d=`M0 ${h}L0 ${base}`;const pts=[];for(let i=0;i<=n;i++){const x=w*i/n;const y=base-amp*(.45+.55*Math.abs(Math.sin(seed*1.7+i*1.31)))*(i%2?1:.62);pts.push([x,y])}
+ for(let i=0;i<pts.length;i++){const p=pts[i];if(!i){d+=`L${p[0].toFixed(1)} ${p[1].toFixed(1)}`;continue}const q=pts[i-1];const cx=(q[0]+p[0])/2;d+=`Q${q[0].toFixed(1)} ${q[1].toFixed(1)} ${cx.toFixed(1)} ${((q[1]+p[1])/2).toFixed(1)}`}
+ d+=`L${w} ${pts[pts.length-1][1].toFixed(1)}L${w} ${h}Z`;return d}
+function peaks(w,h,base,c,sh,snow,seed){let s='';const n=4;for(let i=0;i<n;i++){const x=w*(i+.5)/n+(Math.sin(seed+i*2.3)*w*.06);const ph=base-(h*.18+h*.12*Math.abs(Math.sin(seed*3+i)));const bw=w*.22;
+ s+=`<path d="M${x-bw} ${base}L${x} ${ph}L${x+bw} ${base}Z" fill="${c}"/><path d="M${x} ${ph}L${x+bw} ${base}L${x+bw*.15} ${base}Z" fill="${sh}" opacity=".55"/>`;
+ if(snow)s+=`<path d="M${x} ${ph}L${x-bw*.28} ${ph+(base-ph)*.28}L${x-bw*.1} ${ph+(base-ph)*.22}L${x} ${ph+(base-ph)*.32}L${x+bw*.12} ${ph+(base-ph)*.22}L${x+bw*.28} ${ph+(base-ph)*.28}Z" fill="#fff"/>`}return s}
+function pine(x,y,s,c){return `<g transform="translate(${x} ${y}) scale(${s})"><rect x="-1.5" y="-4" width="3" height="8" fill="#5a3b22"/><path d="M0 -34L-11 -14H-6L-14 -2H14L6 -14H11Z" fill="${c}"/><path d="M0 -34L11 -14H6L14 -2H0Z" fill="#000" opacity=".15"/></g>`}
+function extras(m,w,h,p){const g=h*.78;let s='';
+ if(m==='desert'){s+=`<g fill="#a8642e"><rect x="${w*.62}" y="${g-h*.2}" width="${w*.22}" height="${h*.2}"/>${[0,1,2,3,4].map(i=>`<rect x="${w*.62+i*w*.05}" y="${g-h*.23}" width="${w*.025}" height="${h*.03}"/>`).join('')}<rect x="${w*.7}" y="${g-h*.3}" width="${w*.06}" height="${h*.1}"/></g><rect x="${w*.62}" y="${g-h*.2}" width="${w*.07}" height="${h*.2}" fill="#000" opacity=".12"/>
+ <g transform="translate(${w*.22} ${g-2})" fill="#6b4220"><path d="M0 0v-18M14 0v-18M30 0v-18M42 0v-18" stroke="#6b4220" stroke-width="3"/><ellipse cx="22" cy="-24" rx="24" ry="10"/><circle cx="20" cy="-34" r="7"/><path d="M44 -26q8-4 8-18h6v6q-2 2-6 2" stroke="#6b4220" stroke-width="5" fill="none"/></g>`}
+ if(m==='heritage'){const x=w*.6,y=g;s+=`<g fill="#c9734a"><rect x="${x}" y="${y-h*.18}" width="${w*.26}" height="${h*.18}"/><path d="M${x+w*.13-w*.06} ${y-h*.18}Q${x+w*.13} ${y-h*.36} ${x+w*.13+w*.06} ${y-h*.18}Z"/><rect x="${x+w*.13-1.5}" y="${y-h*.4}" width="3" height="${h*.05}"/><path d="M${x} ${y-h*.18}q${w*.025} -${h*.08} ${w*.05} 0zM${x+w*.21} ${y-h*.18}q${w*.025} -${h*.08} ${w*.05} 0z"/></g>${[0,1,2,3,4].map(i=>`<path d="M${x+w*.03+i*w*.045} ${y}v-${h*.07}q${w*.012} -${h*.03} ${w*.024} 0v${h*.07}z" fill="#7a3d22" opacity=".6"/>`).join('')}`}
+ if(m==='spiritual'){const x=w*.68,y=g-h*.08;s+=`<g><path d="M${x-w*.06} ${y}L${x-w*.04} ${y-h*.16}Q${x} ${y-h*.34} ${x+w*.04} ${y-h*.16}L${x+w*.06} ${y}Z" fill="#f3e2c4"/><path d="M${x} ${y-h*.3}Q${x+w*.04} ${y-h*.16} ${x+w*.06} ${y}H${x}Z" fill="#000" opacity=".12"/><path d="M${x} ${y-h*.33}v-${h*.06}l${w*.03} ${h*.015}l-${w*.03} ${h*.015}" fill="#e65b3a" stroke="#7a3d22" stroke-width="1.5"/><rect x="${x-w*.1}" y="${y}" width="${w*.2}" height="${h*.03}" fill="#d8c3a0"/></g>`}
+ if(m==='lakes'||m==='adventure'){s+=`<path d="M0 ${g+h*.04}Q${w*.3} ${g-h*.02} ${w*.55} ${g+h*.03}T${w} ${g+h*.02}V${g+h*.16}H0Z" fill="#4aa6b8"/><path d="M${w*.1} ${g+h*.08}h${w*.12}M${w*.5} ${g+h*.11}h${w*.18}M${w*.75} ${g+h*.07}h${w*.1}" stroke="#d9f3f6" stroke-width="3" stroke-linecap="round"/>`;
+  if(m==='lakes')s+=`<g transform="translate(${w*.4} ${g+h*.06})"><path d="M-26 0h52l-8 10h-36z" fill="#ef6f5e"/><path d="M-2 0v-30l20 26z" fill="#fff"/></g>`;
+  else s+=`<g transform="translate(${w*.42} ${g+h*.07})"><ellipse rx="34" ry="8" fill="#f4a62a"/>${[-20,-6,8,22].map(i=>`<circle cx="${i}" cy="-12" r="5" fill="#ef6f5e"/><rect x="${i-4}" y="-8" width="8" height="8" rx="2" fill="#0f5c63"/>`).join('')}</g>`}
+ return s}
+function scene(m,w,h,opt={}){const p=P[m]||P.mountains;const id='g'+(++uid);const g=h*.78;const seed=(m.length*7+(opt.seed||1));
+ let s=`<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${p.sky[0]}"/><stop offset="1" stop-color="${p.sky[1]}"/></linearGradient></defs><rect width="${w}" height="${h}" fill="url(#${id})"/>`;
+ s+=`<circle cx="${w*.78}" cy="${h*.24}" r="${h*.11}" fill="${p.sun}"/><circle cx="${w*.78}" cy="${h*.24}" r="${h*.17}" fill="${p.sun}" opacity=".35"/>`;
+ s+=`<path d="M${w*.14} ${h*.18}q6 -6 12 0q6 -6 12 0M${w*.24} ${h*.12}q5 -5 10 0q5 -5 10 0" stroke="#3b4a4b" stroke-width="2" fill="none" opacity=".5"/>`;
+ if(m==='desert'||m==='heritage'){s+=`<path d="${ridge(w,h,h*.6,h*.08,seed,5)}" fill="${p.far}"/><path d="${ridge(w,h,h*.7,h*.07,seed+2,4)}" fill="${p.mid}"/>`}
+ else{s+=peaks(w,h,h*.62,p.far,p.sh,m==='snow'||m==='spiritual'||m==='mountains',seed);s+=`<path d="${ridge(w,h,h*.66,h*.12,seed+1,6)}" fill="${p.mid}"/>`}
+ s+=`<path d="${ridge(w,h,g,h*.05,seed+3,5)}" fill="${p.near}"/>`;
+ s+=extras(m,w,h,p);
+ if(!(m==='desert'||m==='heritage')){[.06,.12,.9,.95].forEach((f,i)=>{s+=pine(w*f,g+h*.03+i%2*6,h/260*(i%2?1.1:.9),p.tree)})}
+ if(opt.van)s+=van(w,h,g);
+ return s+'</svg>'}
+function van(w,h,g){const x=w*.2,y=g+h*.09,s=w/600;
+ return `<path d="M-10 ${h}C${w*.25} ${g+h*.25} ${w*.4} ${g+h*.05} ${w*.62} ${g-h*.04}L${w*.66} ${g-h*.03}C${w*.48} ${g+h*.08} ${w*.35} ${g+h*.28} ${w*.12} ${h}Z" fill="#6b6f72"/><path d="M${w*.08} ${h}C${w*.3} ${g+h*.26} ${w*.42} ${g+h*.07} ${w*.64} ${g-h*.035}" stroke="#fff" stroke-width="3" stroke-dasharray="12 12" fill="none"/>
+ <g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="120" cy="64" rx="130" ry="10" fill="#000" opacity=".2"/>
+ <path d="M0 50V14Q0 0 14 0H190Q210 0 222 14L246 36Q252 42 252 50V54Q252 60 246 60H6Q0 60 0 54Z" fill="#fbfbfb"/>
+ <path d="M0 40H252V50Q252 60 246 60H6Q0 60 0 54Z" fill="#0f5c63"/><rect x="0" y="34" width="252" height="6" fill="#f4a62a"/>
+ ${[12,52,92,132,172].map((a,i)=>`<rect x="${a}" y="8" width="34" height="20" rx="4" fill="#9fd3e6"/><circle cx="${a+12}" cy="22" r="5" fill="${['#7a4a2b','#5a3520','#9b6340','#3e2616','#8a5532'][i]}"/><circle cx="${a+24}" cy="${i%2?20:23}" r="${i%2?6:4}" fill="${['#5a3520','#8a5532','#3e2616','#9b6340','#5a3520'][i]}"/>`).join('')}
+ <path d="M214 8H190V28H238Z" fill="#9fd3e6"/><rect x="236" y="44" width="12" height="6" rx="2" fill="#ffe28a"/>
+ <rect x="30" y="-8" width="150" height="8" rx="3" fill="#3b4a4b"/><rect x="40" y="-18" width="30" height="10" rx="2" fill="#ef6f5e"/><rect x="74" y="-16" width="24" height="8" rx="2" fill="#f4a62a"/><rect x="102" y="-20" width="34" height="12" rx="2" fill="#0f5c63"/>
+ <circle cx="50" cy="60" r="14" fill="#2b2b2b"/><circle cx="50" cy="60" r="6" fill="#cfcfcf"/><circle cx="204" cy="60" r="14" fill="#2b2b2b"/><circle cx="204" cy="60" r="6" fill="#cfcfcf"/></g>`}
+
+/* ---------- render ---------- */
+$('#heroArt').innerHTML=scene('mountains',600,500,{van:1,seed:3});
+const moodKeys=Object.keys(MOODS);
+$('#fMood').insertAdjacentHTML('beforeend',moodKeys.map(k=>`<option value="${k}">${esc(MOODS[k][0])}</option>`).join(''));
+const mOpts=MON.map((m,i)=>`<option value="${i+1}">${m}</option>`).join('');
+$('#fMonth').insertAdjacentHTML('beforeend',mOpts);$('#eMonth').insertAdjacentHTML('beforeend',mOpts);
+$('#eTrip').insertAdjacentHTML('beforeend',T.map(t=>`<option value="${esc(t.id)}">${esc(t.name)}</option>`).join(''));
+$('#moods').innerHTML=moodKeys.map(k=>`<button class="mood" type="button" data-m="${k}" aria-pressed="false"><div class="art">${scene(k,240,180,{seed:5})}</div><b>${esc(MOODS[k][0])}</b><span>${esc(MOODS[k][1])}</span></button>`).join('');
+$('#fTrips').innerHTML=T.map(t=>`<li><a href="#trip-${esc(t.id)}">${esc(t.name.split(':')[1]||t.name).trim()}</a></li>`).join('');
+
+const F={mood:'',age:'',month:''};
+function card(t){return `<article class="trip"><div class="art">${t.photos.length?`<img class="card-img" src="${esc(t.photos[0].f)}" alt="${esc(t.photos[0].cap)}" loading="lazy"><span class="pcount">${t.photos.length} photos</span>`:scene(t.mood,480,300,{seed:t.days})}<span class="tag ${esc(t.level)}">${esc(t.level)}</span><span class="days">${t.days}D / ${t.nights}N</span></div>
+ <div class="body"><p class="reg">${esc(t.region)}</p><h3>${esc(t.name)}</h3><p style="margin:0;color:var(--soft);font-size:16px">${esc(t.tagline)}</p>
+ <div class="facts"><span>Ages ${esc(t.ages)}</span><span>Max drive ${esc(t.maxDrive)}</span><span>${esc(t.season)}</span></div>
+ <div class="foot"><div class="price"><small>From, per adult</small><b>${rupee(t.price)}</b></div><button class="btn b-teal" type="button" data-open="${esc(t.id)}">View details</button></div></div></article>`}
+function render(){const list=T.filter(t=>(!F.mood||t.mood===F.mood)&&(!F.age||parseInt(t.ages)<=+F.age)&&(!F.month||t.months.includes(+F.month)));
+ $('#grid').innerHTML=list.length?list.map(card).join(''):'';
+ if(!list.length)$('#grid').insertAdjacentHTML('afterend','');
+ $('#count').textContent=list.length+' of '+T.length+' trips';
+ document.querySelectorAll('.mood').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===F.mood));
+ const e=$('#emptyMsg');if(e)e.remove();
+ if(!list.length)$('#grid').insertAdjacentHTML('afterend','<div class="empty" id="emptyMsg"><h3>No fixed departure matches yet</h3><p>Tell us your dates and kids\' ages and we\'ll plan a private trip for your families.</p><a class="btn b-mango" href="#contact">Ask for a custom trip</a></div>')}
+render();
+function setF(k,v){F[k]=v;$('#fMood').value=F.mood;$('#fAge').value=F.age;$('#fMonth').value=F.month;render()}
+$('#finder').addEventListener('submit',e=>{e.preventDefault();F.mood=$('#fMood').value;F.age=$('#fAge').value;F.month=$('#fMonth').value;render();$('#trips').scrollIntoView()});
+$('#moods').addEventListener('click',e=>{const b=e.target.closest('.mood');if(!b)return;setF('mood',F.mood===b.dataset.m?'':b.dataset.m);$('#trips').scrollIntoView()});
+$('#clear').addEventListener('click',()=>{F.mood=F.age=F.month='';setF('mood','')});
+
+/* steps, reasons, van, deps, wall, faq */
+const ic=(d,c='#f4a62a')=>`<svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="${c}" opacity=".18"/>${d}</svg>`;
+const STEPS=[['Pick a trip','Choose from our routes or ask for a custom one.','<path d="M12 30l8-16 6 10 4-6 6 12z" fill="#f4a62a"/>'],
+ ['Bring your families','Come with 2 or 3 families you know, or join a group.','<circle cx="15" cy="17" r="4" fill="#f4a62a"/><circle cx="29" cy="17" r="4" fill="#f4a62a"/><circle cx="22" cy="24" r="3" fill="#fff"/><path d="M8 32q7-10 14 0q7-10 14 0" stroke="#f4a62a" stroke-width="3" fill="none"/>'],
+ ['Hold seats free','No payment to hold. Confirm within 7 days.','<rect x="11" y="13" width="22" height="18" rx="3" fill="none" stroke="#f4a62a" stroke-width="3"/><path d="M16 22l4 4 8-8" stroke="#fff" stroke-width="3" fill="none"/>'],
+ ['Get picked up','Raj Nagar Extension, Delhi or Noida, early morning.','<rect x="8" y="14" width="26" height="14" rx="3" fill="#f4a62a"/><circle cx="14" cy="30" r="3" fill="#fff"/><circle cx="28" cy="30" r="3" fill="#fff"/><rect x="11" y="17" width="6" height="5" fill="#0f5c63"/><rect x="19" y="17" width="6" height="5" fill="#0f5c63"/>'],
+ ['Make the story','We handle hotels, food and plans. You enjoy the kids.','<path d="M22 10l3.5 8 8.5.8-6.4 5.6 2 8.4L22 28.4 14.4 32.8l2-8.4L10 18.8l8.5-.8z" fill="#f4a62a"/>']];
+$('#steps').innerHTML=STEPS.map(s=>`<div class="step">${ic(s[2],'#ffffff')}<h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
+const R=[['Only 3 to 4 families per trip','Small enough that kids become friends by day two, and the van never feels like a tour bus.','<circle cx="14" cy="16" r="5" fill="#0f5c63"/><circle cx="30" cy="16" r="5" fill="#0f5c63"/><circle cx="22" cy="26" r="4" fill="#f4a62a"/><path d="M6 36q8-12 16 0q8-12 16 0" stroke="#0f5c63" stroke-width="3" fill="none"/>'],
+ ['Paced for little legs','Drives kept short where we can, a break every 2 hours, and rest built into every day.','<circle cx="22" cy="22" r="13" fill="none" stroke="#0f5c63" stroke-width="3"/><path d="M22 14v9l6 4" stroke="#f4a62a" stroke-width="3" fill="none" stroke-linecap="round"/>'],
+ ['A trip captain and first-aid kit','One of our team travels with you, knows the route and keeps a kit and nearby doctors list ready.','<path d="M22 8l12 5v9c0 8-6 12-12 14-6-2-12-6-12-14v-9z" fill="#0f5c63"/><path d="M22 16v12M16 22h12" stroke="#fff" stroke-width="3"/>'],
+ ['Food that works for everyone','Vegetarian always available, Jain food on request, and snack stops kids actually like.','<path d="M10 22h24a12 12 0 0 1-24 0z" fill="#f4a62a"/><path d="M16 18q2-6 0-10M22 18q2-6 0-10M28 18q2-6 0-10" stroke="#0f5c63" stroke-width="2.5" fill="none"/>']];
+$('#reasons').innerHTML=R.map(r=>`<div class="reason"><div class="ic"><svg viewBox="0 0 44 44" aria-hidden="true">${r[2]}</svg></div><div><h3>${r[0]}</h3><p>${r[1]}</p></div></div>`).join('');
+const FAM=[['Sharma family','#f4a62a'],['Verma family','#ef6f5e'],['Gupta family','#5fb3a8'],['Khan family','#9a8cd6']];
+(()=>{const rows=[[0,0,0],[0,1,1],[1,1,1],[2,2,2],[2,3,3],[3,3,3],[-1,3,-1]];let s=`<svg viewBox="0 0 400 220" aria-hidden="true"><rect x="10" y="20" width="380" height="180" rx="40" fill="#fff" stroke="#0f5c63" stroke-width="4"/><rect x="330" y="40" width="44" height="60" rx="10" fill="#9fd3e6"/><circle cx="352" cy="140" r="16" fill="#0f5c63"/><text x="352" y="178" text-anchor="middle" font-size="13" fill="#0f5c63" font-family="Mukta">Driver</text>`;
+ rows.forEach((r,i)=>{const x=36+i*42;[[40,0],[78,1],[150,2]].forEach((p,j)=>{const f=r[j];const c=f<0?'#e8e2d6':FAM[f][1];s+=`<rect x="${x}" y="${p[0]+(j==2?0:0)}" width="32" height="32" rx="8" fill="${c}"/>`});});
+ s+=`<rect x="36" y="118" width="280" height="22" rx="6" fill="#fdf0d9"/><text x="176" y="134" text-anchor="middle" font-size="13" fill="#5b6667" font-family="Mukta">Aisle</text></svg>`;$('#vanArt').innerHTML=s;
+ $('#legend').innerHTML=FAM.map(f=>`<span><i style="background:${f[1]}"></i>${f[0]}</span>`).join('')+'<span><i style="background:#e8e2d6"></i>Spare seats for naps and bags</span><span class="note">Example seating</span>'})();
+const DEP=[['manali-sissu','2027-01-23',3],['nainital-mukteshwar','2027-02-13',2],['jodhpur-jaisalmer','2027-03-06',1],['amritsar','2027-03-27',3],['badrinath-chopta','2027-05-22',2],['tehri-gangotri','2027-06-05',4]];
+$('#deps').innerHTML=DEP.map(([id,d,fam])=>{const t=T.find(x=>x.id===id);const [y,mo,da]=d.split('-').map(Number);const left=4-fam;
+ return `<div class="dep"><div class="when"><b>${da} ${MON[mo-1]}</b>${y} · ${t.days}D/${t.nights}N</div><div><h3>${esc(t.name)}</h3><span class="note">${esc(t.region)} · from ${rupee(t.price)} per adult</span></div><div class="seats"><div class="bar"><i style="width:${fam/4*100}%"></i></div><small>${fam} of 4 families booked${left?` · ${left} family slot${left>1?'s':''} left`:' · waitlist open'}</small></div><button class="btn ${left?'b-mango':'b-ghost'}" type="button" data-open="${esc(id)}">${left?'Hold seats':'Join waitlist'}</button></div>`}).join('');
+$('#wall').innerHTML=['snow','desert','lakes','heritage','adventure','spiritual','mountains','lakes','snow'].map((m,i)=>`<div>${scene(m,200,200,{seed:i+2})}</div>`).join('');
+const FAQ=[['Can we book only our own families, without strangers?','Yes. If you have 3 or 4 families, the van and the trip are yours, and we can move dates to suit your school holidays.'],
+ ['We are only one family. Can we still come?','Yes. Join a fixed departure and travel with other families with kids of similar ages.'],
+ ['How do you pick hotels?','Family rooms or connecting rooms, a lift or ground floor where possible, clean bathrooms and a kitchen that can cook simple food for kids.'],
+ ['What if my child gets car sick?','Tell us when you book. We seat them up front, plan more breaks and keep sick bags, mints and wipes in the van.'],
+ ['Are the mountain trips safe at altitude?','Our highest stops are between 2,100 m and 3,700 m and are for day visits or short walks. We list the highest point on every trip so you can choose.'],
+ ['What does the price include?','Tempo Traveller with driver, hotels on twin sharing, breakfast and dinner, sightseeing in the plan, and a trip captain. Entry tickets, rides and lunches are usually extra and listed on each trip.'],
+ ['How do we pay?','Hold your seats free, then pay a deposit to confirm and the rest before departure, by UPI or bank transfer.']];
+$('#faqs').innerHTML=FAQ.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
+
+/* ---------- trip dialog ---------- */
+const dlg=$('#dlg');
+const INC=['Tempo Traveller with an experienced hill driver, fuel, tolls and parking','Hotels and homestays on twin sharing, family rooms where possible','Breakfast and dinner every day, vegetarian always available','Sightseeing in the day plan','Trip captain and first-aid kit'];
+const EXC=['Lunches and snacks','Entry tickets, rides, rafting, safaris and ropeways','Snow suits and adventure gear hire','Anything not in the day plan'];
+function pack(t){const cold=['snow','mountains','spiritual'].includes(t.mood);return (cold?['Warm jackets, caps and gloves for everyone','Thermal innerwear for the kids','Waterproof shoes with good grip']:['Light cotton clothes and a warm layer for evenings','Sunscreen, caps and sunglasses','Comfortable walking shoes']).concat(['Kids\' regular medicines and a motion-sickness remedy','Snacks, a refillable water bottle each','Travel games, a book or two, and headphones'])}
+function openTrip(id){const t=T.find(x=>x.id===id);if(!t)return;
+ const ph=t.photos;
+ const head=ph.length?`<div class="gal"><button class="close" type="button" aria-label="Close" data-close>×</button><button class="nav prev" type="button" aria-label="Previous photo">‹</button><button class="nav next" type="button" aria-label="Next photo">›</button><div class="rail" tabindex="0" aria-label="Photos of ${esc(t.name)}">${ph.map((p,i)=>`<figure><img src="${esc(p.f)}" alt="${esc(p.cap)}"${i?' loading="lazy"':''}><figcaption>${esc(p.cap)}</figcaption></figure>`).join('')}</div><div class="thumbs">${ph.map((p,i)=>`<button type="button" aria-label="Show photo ${i+1}: ${esc(p.cap)}" aria-current="${i==0}" data-ph="${i}"><img src="${esc(p.f)}" alt="" loading="lazy"></button>`).join('')}</div><div class="credit" id="credit"></div></div>`:`<div class="dhead">${scene(t.mood,900,340,{seed:t.days+1})}<button class="close" type="button" aria-label="Close" data-close>×</button></div>`;
+ dlg.innerHTML=`${head}
+ <div class="dbody"><p class="reg" style="color:var(--soft);margin:0">${esc(t.region)} · ${t.days} Days / ${t.nights} Nights · ${esc(t.level)}</p><h2 id="dTitle" style="margin-top:4px">${esc(t.name)}</h2><p class="lead" style="margin:0">${esc(t.tagline)}</p>
+ <div class="qf"><div><small>Starting from</small><b>${rupee(t.price)} / adult</b></div><div><small>Best for ages</small><b>${esc(t.ages)}</b></div><div><small>Longest drive</small><b>About ${esc(t.maxDrive)}</b></div><div><small>Best season</small><b>${esc(t.season)}</b></div><div><small>Highest point</small><b>${esc(t.altitude||'Plains')}</b></div><div><small>Pickup</small><b>Ghaziabad, Delhi, Noida</b></div></div>
+ <p><b>Kids love:</b> ${esc(t.kidsLove)}</p>
+ <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="it">Day by day</button><button role="tab" aria-selected="false" data-tab="nb">Nearby sights</button><button role="tab" aria-selected="false" data-tab="inc">Included</button><button role="tab" aria-selected="false" data-tab="pk">What to pack</button></div>
+ <div data-panel="it"><ol class="tl">${t.plan.map((d,i)=>`<li><span class="n">Day<br>${i+1}</span><h4>${esc(d[0])}</h4><p>${esc(d[1])}</p></li>`).join('')}</ol></div>
+ <div data-panel="nb" hidden><div class="chips">${t.nearby.map(n=>`<span>${esc(n)}</span>`).join('')}</div></div>
+ <div data-panel="inc" hidden><div class="cols"><div><h4>Included</h4><ul>${INC.map(x=>`<li>${x}</li>`).join('')}</ul></div><div><h4>Not included</h4><ul>${EXC.map(x=>`<li>${x}</li>`).join('')}</ul></div></div></div>
+ <div data-panel="pk" hidden><ul>${pack(t).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+ <div class="calc"><div><label for="cA">Adults</label><input id="cA" type="number" min="1" max="30" value="2"></div><div><label for="cK">Kids 5 to 11</label><input id="cK" type="number" min="0" max="20" value="1"></div><div><label for="cT">Kids under 5</label><input id="cT" type="number" min="0" max="20" value="1"></div><div class="tot"><small class="note">Estimate for your family</small><b id="cOut"></b><small class="note">Child rate assumed at 70%, under 5 free without a bed</small></div></div>
+ <div class="dact"><a class="btn b-wa" id="dWa" href="#">Ask on WhatsApp</a><a class="btn b-mango" href="#contact" data-close data-pick="${esc(t.id)}">Hold our seats</a></div></div>`;
+ const calc=()=>{const a=+$('#cA').value||0,k=+$('#cK').value||0;const tot=a*t.price+Math.round(k*t.price*.7);$('#cOut').textContent=rupee(tot);
+  $('#dWa').href='https://wa.me/'+WA+'?text='+encodeURIComponent(`Hi ${BRAND}! We're interested in "${t.name}" (${t.days}D/${t.nights}N). We are ${a} adults, ${k} kids aged 5 to 11 and ${+$('#cT').value||0} kids under 5. Please share dates and price.`)};
+ dlg.querySelectorAll('.calc input').forEach(i=>i.addEventListener('input',calc));calc();
+ if(ph.length){const rail=dlg.querySelector('.rail'),th=[...dlg.querySelectorAll('.thumbs button')];let cur=0;
+  const show=i=>{cur=i;th.forEach((b,j)=>b.setAttribute('aria-current',j==i));const p=ph[i];$('#credit').innerHTML=`Photo: ${esc(p.by)}, <a href="${esc(p.page)}" target="_blank" rel="noopener">${esc(p.lic)} via Wikimedia Commons</a>`};
+  const go=i=>{i=(i+ph.length)%ph.length;rail.scrollTo({left:rail.clientWidth*i,behavior:'smooth'})};
+  rail.addEventListener('scroll',()=>{const i=Math.round(rail.scrollLeft/rail.clientWidth);if(i!==cur)show(i)});
+  dlg.querySelector('.prev').onclick=()=>go(cur-1);dlg.querySelector('.next').onclick=()=>go(cur+1);
+  th.forEach(b=>b.onclick=()=>go(+b.dataset.ph));rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});show(0)}
+ dlg.showModal();dlg.querySelector('.close').focus();
+ if(location.hash!=='#trip-'+id)history.replaceState(null,'','#trip-'+id)}
+dlg.addEventListener('click',e=>{const tab=e.target.closest('[data-tab]');if(tab){dlg.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected',b===tab));dlg.querySelectorAll('[data-panel]').forEach(p=>p.hidden=p.dataset.panel!==tab.dataset.tab);return}
+ const c=e.target.closest('[data-close]');if(c){if(c.dataset.pick)$('#eTrip').value=c.dataset.pick;dlg.close()}
+ if(e.target===dlg)dlg.close()});
+dlg.addEventListener('close',()=>{if(location.hash.startsWith('#trip-'))history.replaceState(null,'','#trips')});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b)openTrip(b.dataset.open)});
+const route=()=>{const h=location.hash;if(h.startsWith('#trip-'))openTrip(h.slice(6))};
+addEventListener('hashchange',route);route();
+
+$('#credits').innerHTML=T.flatMap(t=>t.photos.map(p=>`<li>${esc(p.cap)}: ${esc(p.by)}, <a href="${esc(p.page)}" target="_blank" rel="noopener">${esc(p.lic)}</a></li>`)).join('');
+/* ---------- enquiry ---------- */
+$('#enq').addEventListener('submit',e=>{e.preventDefault();const v=id=>$(id).value.trim();const t=T.find(x=>x.id===v('#eTrip'));
+ const msg=`Hi ${BRAND}! I'd like to plan a family trip.\nName: ${v('#eName')}\nPhone: ${v('#ePhone')}\nTrip: ${t?t.name:'Please suggest one'}\nMonth: ${v('#eMonth')?MON[+v('#eMonth')-1]:'Flexible'}\nFamilies: ${v('#eFam')}\nAdults: ${v('#eAdults')}\nChildren's ages: ${v('#eKids')||'-'}\nPickup: ${v('#ePick')}\nNotes: ${v('#eNote')||'-'}`;
+ $('#msg').textContent=msg;$('#waLink').href='https://wa.me/'+WA+'?text='+encodeURIComponent(msg);$('#out').classList.add('show');$('#out').scrollIntoView({block:'nearest'})});
+$('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#msg').textContent);$('#copy').textContent='Copied'}catch{ $('#copy').textContent='Select the text to copy'}});
+}
+</script>
+</body>
+</html>
