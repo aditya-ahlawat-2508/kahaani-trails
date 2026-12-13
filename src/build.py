@@ -70,10 +70,10 @@ gate="<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)documen
 out=head+gate+'<style>\n'+css+'</style>\n</head>\n<body>\n'+body+'\n<script src="vendor/gsap.min.js"></script>\n<script src="vendor/ScrollTrigger.min.js"></script>\n<script src="vendor/SplitText.min.js"></script>\n<script src="vendor/Flip.min.js"></script>\n<script>'+script+'</script>\n</body>\n</html>\n'
 open('../index.html','w').write(out)
 import os,re as _re
-os.makedirs('/tmp/preview',exist_ok=True)
+os.makedirs('/home/user/preview',exist_ok=True)
 pv=out
 for f in ['gsap','ScrollTrigger','SplitText','Flip']:
     pv=pv.replace(f'<script src="vendor/{f}.min.js"></script>',f'<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/{f}.min.js"></script>')
 pv=_re.sub(r'"images/([a-z0-9-]+)\.jpg"',r'"images/t/\1.webp"',pv)
-open('/tmp/preview/index.html','w').write(pv)
+open('/home/user/preview/index.html','w').write(pv)
 print('ok',len(out))
