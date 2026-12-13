@@ -11,7 +11,7 @@
 
 <main id="home">
 <section class="hero" aria-labelledby="heroT">
-  <div class="hero-media" id="heroArt"><video id="heroVid" src="video/hero.mp4" poster="video/hero-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Kahaani Trails film: family trips across North India"></video></div>
+  <div class="hero-media" id="heroArt"><video id="heroVid" poster="video/bg-1080.jpg" autoplay muted loop playsinline disablepictureinpicture preload="auto" aria-hidden="true"></video><script>{const v=document.getElementById('heroVid'),port=matchMedia('(max-aspect-ratio: 4/5)').matches,c=navigator.connection,save=c&&(c.saveData||/2g/.test(c.effectiveType||'')),k=port?'bg-portrait':'bg-1080';v.poster='video/'+k+'.jpg';if(!save&&!matchMedia('(prefers-reduced-motion: reduce)').matches){v.innerHTML='<source src="video/'+k+'.webm" type=\'video/webm; codecs="av01.0.08M.08"\'><source src="video/'+k+'.mp4" type="video/mp4">';v.load()}else{v.removeAttribute('autoplay')}}</script></div>
   <button type="button" id="snd" class="snd" aria-pressed="false">🔇 Sound on</button>
   <div class="wrap">
     <div>
@@ -24,16 +24,9 @@
   </div>
   <span class="scrollcue" aria-hidden="true"></span>
 </section>
-<div class="finder-wrap">
-  <form class="finder" id="finder" aria-label="Find a trip" data-r>
-    <div class="f"><label for="fMood">Your family is into</label><select id="fMood"><option value="">Anything</option></select></div>
-    <div class="f"><label for="fAge">Youngest child</label><select id="fAge"><option value="">Any age</option><option value="2">2 years</option><option value="3">3 years</option><option value="4">4 years</option><option value="5">5 years</option><option value="6">6 years</option><option value="8">8 years</option><option value="10">10+ years</option></select></div>
-    <div class="f"><label for="fMonth">When</label><select id="fMonth"><option value="">Any month</option></select></div>
-    <button class="btn b-teal" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>Show trips</button>
-  </form>
-</div>
 
-<div class="marq" aria-hidden="true"><div class="marq-t" id="marq"></div></div>
+
+
 
 <section class="band" aria-labelledby="moodT" style="padding-bottom:0">
   <div class="wrap">
@@ -44,23 +37,12 @@
 
 <section class="band" id="trips" aria-labelledby="tripsT">
   <div class="wrap">
-    <div class="shead"><div><span class="eyebrow" data-r>11 handpicked routes</span><h2 id="tripsT" data-split>Family trips, ready to go</h2></div><p class="lead" data-r>No planning needed. Tap a trip for the hour-by-hour plan, photos and a price for your family. Tap the heart to shortlist.</p></div>
-    <div class="fbar">
-      <div class="agestrip" role="group" aria-label="Trips for your kids' ages"><button class="chip" type="button" data-ag="" aria-pressed="true">All ages</button><button class="chip" type="button" data-ag="3" aria-pressed="false">Kids 0 to 3</button><button class="chip" type="button" data-ag="7" aria-pressed="false">Kids 4 to 7</button><button class="chip" type="button" data-ag="12" aria-pressed="false">Kids 8 to 12</button><button class="chip" type="button" data-ag="18" aria-pressed="false">Teens</button></div>
-      <button class="chip" type="button" id="moreF" aria-expanded="false" aria-controls="toolsW"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="7" r="2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="10" cy="17" r="2" fill="none" stroke="currentColor" stroke-width="2"/></svg>Filters<span class="badge" id="fBadge"></span></button>
-    </div>
-    <div class="tools-wrap" id="toolsW"><div><div class="tools"><div><label for="fLen">Trip length</label><select id="fLen"><option value="">Any length</option><option value="5">Up to 5 days</option><option value="7">6 to 7 days</option><option value="9">8 days</option></select></div>
-    <div><label for="fBud">Budget per adult</label><select id="fBud"><option value="">Any budget</option><option value="15000">Up to ₹15,000</option><option value="20000">Up to ₹20,000</option><option value="25000">Up to ₹25,000</option></select></div>
-    <div><label for="fSort">Sort by</label><select id="fSort"><option value="">Recommended</option><option value="kids">Easiest for little kids</option><option value="price">Price: low to high</option><option value="days">Shortest first</option></select></div></div></div></div>
-    <div class="tbar2"><span class="count" id="count" aria-live="polite"></span><button class="linkbtn" id="clear" type="button">Clear filters</button></div>
+    <div class="shead"><div><span class="eyebrow" data-r>11 family routes</span><h2 id="tripsT" data-split>Family trips, ready to go</h2></div><p class="lead" data-r>Tap a trip for the hour-by-hour plan, photos and a price for your family. Tap the heart to shortlist.</p></div>
+    
+    <div class="tbar2"><span class="count" id="count" aria-live="polite"></span><button class="linkbtn" id="clear" type="button" hidden>Show all trips</button></div>
     <div class="grid" id="grid"></div>
     <p class="note" style="margin-top:18px">Prices are starting estimates per adult on twin sharing, to be confirmed at booking. Children under 5 travel free without a bed.</p>
-    <div class="stats" id="stats">
-      <div class="stat" data-r><b data-count="11">11</b><span>handpicked family routes</span></div>
-      <div class="stat" data-r><b data-count="4">4</b><span>families at most per van</span></div>
-      <div class="stat" data-r><b data-count="20">20</b><span>seats, so it never feels like a tour bus</span></div>
-      <div class="stat" data-r><b>₹<span data-count="0">0</span></b><span>to hold your seats today</span></div>
-    </div>
+    
   </div>
 </section>
 
@@ -76,19 +58,14 @@
 </section>
 
 <section class="band" id="about" aria-labelledby="whyT">
-  <div class="wrap why">
+  <div class="wrap">
     <div>
       <span class="eyebrow" data-r>Why families choose us</span>
       <h2 id="whyT" data-split>A holiday for the parents too</h2>
-      <p class="lead" data-r style="margin-bottom:24px">We plan everything around the kids, so the grown-ups can actually relax.</p>
+      <p class="lead" data-r style="margin-bottom:28px">We plan everything around the kids, so the grown-ups can actually relax. One Tempo Traveller, families seated together, and a spare seat for a sleepy child.</p>
       <div class="reasons" id="reasons"></div>
     </div>
-    <div class="vanbox" data-r>
-      <h3>Your family's van</h3>
-      <p class="note" style="font-size:16px">A 20 to 26-seater Tempo Traveller, laid out so families sit together and there's always a spare seat for a sleepy child.</p>
-      <div id="vanArt" role="img" aria-label="Seat plan of a Tempo Traveller with four families seated together"></div>
-      <div class="seat-legend" id="legend"></div>
-    </div>
+    
   </div>
 </section>
 
@@ -96,7 +73,7 @@
   <div class="wrap">
     <div class="shead"><div><span class="eyebrow" data-r>Departures</span><h2 id="upT" data-split>Next up: a Braj day trip on Saturday</h2></div><p class="lead" data-r>Each departure has 20 seats in one Tempo Traveller, about 4 families. Hold your family's seats with no payment and confirm within 7 days.</p></div>
     <div id="deps" data-r></div>
-    <h3 style="margin:48px 0 4px" data-r>Other trips: dates to be announced</h3><p class="note" style="margin-top:0" data-r>Tap "Notify me" and we will WhatsApp you as soon as dates open.</p><div class="tbal" id="tba"></div>
+    <p class="note" style="margin-top:28px" data-r>All other trips: dates to be announced. Open any trip and tap "Notify me" to get a WhatsApp message when its dates open.</p>
   </div>
 </section>
 
@@ -130,14 +107,14 @@
       <div><label for="ePhone">Phone (WhatsApp)</label><input id="ePhone" type="tel" required inputmode="tel" autocomplete="tel" pattern="[0-9+ ]{10,15}" placeholder="10-digit mobile number"></div>
       <div><label for="eTrip">Trip</label><select id="eTrip"><option value="">Help us choose</option></select></div>
       <div><label for="eMonth">Month</label><select id="eMonth"><option value="">Flexible</option></select></div>
-      <div><label for="eFam">Number of families</label><select id="eFam"><option>1 (join a group)</option><option>2</option><option selected>3</option><option>4</option></select></div>
+      
       <div><label for="ePick">Pickup point</label><select id="ePick"><option>Raj Nagar Extension</option><option>Delhi</option><option>Noida</option></select></div>
-      <div><label for="eAdults">Adults in total</label><input id="eAdults" type="number" inputmode="numeric" min="1" max="30" value="8"></div>
+      <div><label for="eAdults">Adults</label><input id="eAdults" type="number" inputmode="numeric" min="1" max="30" value="8"></div>
       <div><label for="eKids">Children's ages</label><input id="eKids" placeholder="e.g. 3, 6, 9, 12"></div>
-      <div><label for="eBud">Budget per adult</label><select id="eBud"><option>Flexible</option><option>Under ₹12,000</option><option>₹12,000 to ₹18,000</option><option>₹18,000 to ₹25,000</option><option>Above ₹25,000</option></select></div>
-      <div><label for="eNeeds">Special needs</label><select id="eNeeds"><option>None</option><option>Vegetarian or Jain food</option><option>Grandparents (short walks, lifts)</option><option>Medical needs</option><option>Infant or toddler</option><option>Several of these</option></select></div>
+      
+      
       <div class="full"><label for="eNote">Anything we should know?</label><textarea id="eNote" placeholder="Grandparents joining, Jain food, motion sickness, a birthday on the trip..."></textarea></div>
-      <div class="full"><label style="display:flex;gap:10px;align-items:center;font-weight:400"><input type="checkbox" id="eOpt" checked style="width:22px;height:22px;min-height:0;accent-color:var(--teal)"> Send me trip updates and new departures on WhatsApp</label></div>
+      
       <div class="full"><button class="btn b-mango" type="submit">Prepare my WhatsApp message <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><p class="note" style="margin:8px 0 0">Richa from our team replies on WhatsApp to plan the details with you.</p></div>
       <div class="out" id="out" aria-live="polite"><b>Your message is ready</b><pre id="msg"></pre>
         <div class="ctas" style="margin:0"><a class="btn b-wa" id="waLink" href="https://wa.me/918851919484">Send on WhatsApp</a><button class="btn b-ghost" type="button" id="copy">Copy message</button></div></div>
@@ -184,12 +161,7 @@
   </div>
 </section>
 
-<section class="band" style="padding-top:0">
-  <div class="wrap partner" data-r>
-    <div><h2 style="font-size:clamp(24px,3vw,36px)">Run a family-friendly stay or a Tempo Traveller fleet?</h2><p class="lead" style="margin:0">We're building a small network of homestays, hotels and drivers who love hosting families. Let's talk.</p></div>
-    <a class="btn b-mango" href="https://wa.me/918851919484">Partner with us</a>
-  </div>
-</section>
+
 </main>
 
 <footer>
@@ -201,7 +173,7 @@
   </div>
   <details><summary>Photo credits</summary><ul class="credits" id="credits"></ul><p style="font-size:13px">Photos from Wikimedia Commons under Creative Commons licences.</p></details>
   <div class="bigmark" aria-hidden="true">Kahaani Trails</div>
-  <div class="fine"><span>© 2027 <span class="brand">Kahaani Trails</span></span><span>Privacy policy · Terms · Refund policy · Child safety guidelines</span></div>
+  <div class="fine"><span>© 2027 <span class="brand">Kahaani Trails</span></span><span>Family group trips from Ghaziabad, Delhi and Noida</span></div>
 </footer>
 <a class="fab" href="https://wa.me/918851919484" aria-label="Chat on WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 26l1.6-4.8A9.5 9.5 0 1 1 12 24.4z" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/><path d="M12.5 11.5c.5-1 1.5-1 2 0l.8 1.8-1 1.2a6 6 0 0 0 3.2 3.2l1.2-1 1.8.8c1 .5 1 1.5 0 2-2 1.4-5 .4-7.3-2.2-1.8-2-2.4-4.4-.7-5.8z" fill="#fff"/></svg></a>
 <button class="slist" id="slist" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.4-9.3-9A5.3 5.3 0 0 1 12 6.5 5.3 5.3 0 0 1 21.3 12C19 16.6 12 21 12 21z" fill="currentColor"/></svg><span id="slistN">Shortlist</span></button>

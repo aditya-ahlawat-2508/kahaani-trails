@@ -43,10 +43,8 @@ DEPS=r"""$('#deps').innerHTML=DEP.map(([id,d,bk])=>{const t=T.find(x=>x.id===id)
  <div class="ctas"><button class="btn ${left?'b-mango':'b-ghost'}" type="button" data-open="${esc(id)}">${left?'See plan & hold seats':'Join waitlist'}</button><a class="btn b-ghost" href="https://wa.me/${WA}?text=${encodeURIComponent(`Hi ${BRAND}! We'd like to hold seats on the ${t.name} on ${WD(y,mo,da)} ${da} ${MON[mo-1]}.`)}" target="_blank" rel="noopener">WhatsApp to hold</a></div></div></article>`}).join('');
 """
 script=script[:i]+DEPS+script[j:]
-# tba
-i=script.index("$('#tba').innerHTML=");j=script.index('\n',i)
-TBA=r"""$('#tba').innerHTML=T.filter(t=>!DEP.some(d=>d[0]===t.id)).map(t=>`<div class="tbi"><img src="${esc(thumb((t.photos[0]||{}).f||''))}" alt="" loading="lazy"><div><b>${esc(t.name)}</b><span class="note">${dn(t,"/")} · from ${rupee(t.price)} · dates to be announced</span></div><div class="acts"><button class="btn b-ghost" type="button" data-open="${esc(t.id)}">View plan</button><a class="btn b-ghost" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent(`Hi ${BRAND}! Please tell us when "${t.name}" dates are announced.`)}">🔔 Notify me</a></div></div>`).join('');"""
-script=script[:i]+TBA+script[j:]
+# tba list removed in v5
+i=script.index("$('#tba').innerHTML=");j=script.index('\n',i);script=script[:i]+script[j:]
 # old nextDep line -> remove
 i=script.index("{const [id,d]=DEP[0]");j=script.index('\n',i);script=script[:i]+script[j:]
 # wall -> mosaic
@@ -55,6 +53,24 @@ WALL=r"""{const W=['jodhpur-jaisalmer-3','manali-sissu-1','udaipur-chittorgarh-1
 script=script[:i]+WALL+script[j:]
 # burger block -> removed (new in extra)
 i=script.index("{const b=$('#burger')");j=script.index('\n',i);script=script[:i]+script[j:]
+
+# ---- v5 trims ----
+def drop_line(start):
+    global script
+    i=script.index(start);j=script.index('\n',i);script=script[:i]+script[j+1:]
+drop_line("$('#fMood').insertAdjacentHTML")
+rep("$('#fMonth').insertAdjacentHTML('beforeend',mOpts);","")
+drop_line("document.querySelector('.agestrip')")
+drop_line("[['#fLen','len'],['#fBud','bud'],['#fSort','sort']]")
+drop_line("$('#finder').addEventListener('submit'")
+i=script.index("function setF(k,v){");j=script.index('\n',i);script=script[:i]+"function setF(k,v){F[k]=v;render()}"+script[j:]
+i=script.index("$('#clear').addEventListener('click'");j=script.index('\n',i);script=script[:i]+"$('#clear').addEventListener('click',()=>setF('mood',''));"+script[j:]
+i=script.index("(()=>{const rows=");j=script.index("})();",i)+len("})();");script=script[:i]+script[j:]
+rep(" ${readyHtml(t)}\n","")
+i=script.index("$('#count').textContent=");j=script.index(";\n",i)
+script=script[:i]+"$('#count').textContent=F.mood?`${list.length} of ${T.length} trips · ${MOODS[F.mood][0]}`:`All ${T.length} trips`;$('#clear').hidden=!F.mood"+script[j:]
+i=script.index(" const msg=`Hi ${BRAND}! I'd like to plan a family trip.");j=script.index("`;",i)+2
+script=script[:i]+r""" const msg=`Hi ${BRAND}! I'd like to plan a family trip.\nName: ${v('#eName')}\nPhone: ${v('#ePhone')}\nTrip: ${t?t.name:'Please suggest one'}\nMonth: ${v('#eMonth')?MON[+v('#eMonth')-1]:'Flexible'}\nPickup: ${v('#ePick')}\nAdults: ${v('#eAdults')}\nChildren's ages: ${v('#eKids')||'-'}\nNotes: ${v('#eNote')||'-'}`;"""+script[j:]
 # dialog close
 script=script.replace('dlg.close()','closeDlg()')
 rep("dlg.showModal();dlg.querySelector('.close').focus();","")
@@ -65,7 +81,7 @@ script=script[:k]+extra+'\n'+script[k:]
 script=script.replace('/*DATA*/',open('trips2.json').read().strip()).replace('/*PHOTOS*/',open('photos.json').read().strip()).replace('/*DETAIL*/',open('detail.json').read().strip())
 head=src[:head_end]
 head=head.replace('family=Baloo+2:wght@500;600;700;800&family=Mukta:wght@400;500;600;700','family=Baloo+2:wght@500;600;700;800&family=Fraunces:ital,opsz,wght@1,9..144,600&family=Mukta:wght@400;500;600;700')
-head=head.replace('<meta name="viewport"','<meta name="theme-color" content="#071e21">\n<link rel="preload" as="image" href="video/hero-poster.jpg">\n<meta name="viewport"')
+head=head.replace('<meta name="viewport"','<meta name="theme-color" content="#071e21">\n<meta name="viewport"')
 gate="<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('m');setTimeout(()=>document.documentElement.classList.remove('m'),3500)</script>\n"
 out=head+gate+'<style>\n'+css+'</style>\n</head>\n<body>\n'+body+'\n<script src="vendor/gsap.min.js"></script>\n<script src="vendor/ScrollTrigger.min.js"></script>\n<script src="vendor/SplitText.min.js"></script>\n<script src="vendor/Flip.min.js"></script>\n<script>'+script+'</script>\n</body>\n</html>\n'
 open('../index.html','w').write(out)

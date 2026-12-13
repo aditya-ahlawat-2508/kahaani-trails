@@ -59,12 +59,10 @@ $('#nextDep').innerHTML=nextDepHtml();
  tick();setInterval(tick,1000);
  const rl=document.querySelector('.rline');if(rl)new ResizeObserver(()=>rl.style.setProperty('--w',rl.clientWidth+'px')).observe(rl)}
 
-/* marquee */
-{const P=['Jaisalmer','Amritsar','Sissu','Narkanda','Jibhi','Udaipur','Rishikesh','Harsil','Chopta','Mukteshwar','Barsana','Vrindavan'];const s=P.map(p=>`<span>${p}</span>`).join('');$('#marq').innerHTML=s+s}
 
 /* hero film: background stays muted, the button opens the film with sound */
 {const b=$('#snd');if(b){b.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>Watch our film';b.removeAttribute('aria-pressed');
- b.onclick=()=>{const v=$('#heroVid');if(v)v.pause();dlg.innerHTML='<div class="film"><button class="close" type="button" aria-label="Close film" data-close>×</button><video src="video/hero.mp4" poster="video/hero-poster.jpg" controls autoplay playsinline aria-label="Kahaani Trails film with voiceover"></video></div>';showDlg();const fv=dlg.querySelector('video');fv.muted=false;fv.play().catch(()=>{})};
+ b.onclick=()=>{const v=$('#heroVid');if(v)v.pause();dlg.innerHTML='<div class="film"><button class="close" type="button" aria-label="Close film" data-close>×</button><video src="video/'+(innerWidth<900||((navigator.connection||{}).saveData)?'film-720':'film-1080')+'.mp4" poster="video/bg-1080.jpg" controls autoplay playsinline aria-label="Kahaani Trails film with voiceover"></video></div>';showDlg();const fv=dlg.querySelector('video');fv.muted=false;fv.play().catch(()=>{})};
  dlg.addEventListener('close',()=>{const v=$('#heroVid');if(v&&!RM)v.play().catch(()=>{})})}}
 /* header: solid after hero, hide on scroll down, progress bar, active links */
 {const h=$('#hdr'),pr=$('#prog');let last=scrollY,ticking=false;
@@ -79,12 +77,7 @@ $('#nextDep').innerHTML=nextDepHtml();
 {const b=$('#burger'),m=$('#mmenu'),h=$('#hdr');const set=o=>{b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu');m.classList.toggle('open',o);m.setAttribute('aria-hidden',!o);h.classList.toggle('menu',o);document.documentElement.classList.toggle('lock',o)};
  b.addEventListener('click',()=>set(!m.classList.contains('open')));m.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});document.addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});addEventListener('resize',()=>{if(innerWidth>980)set(false)})}
 
-/* filters panel */
-{const mb=$('#moreF'),w=$('#toolsW');mb.addEventListener('click',()=>{const o=!w.classList.contains('open');w.classList.toggle('open',o);mb.setAttribute('aria-expanded',o)});
- const badge=()=>{const n=['#fLen','#fBud','#fSort'].filter(s=>$(s).value).length;const b=$('#fBadge');b.textContent=n;b.classList.toggle('on',n>0)};
- ['#fLen','#fBud','#fSort'].forEach(s=>$(s).addEventListener('change',badge));$('#clear').addEventListener('click',()=>setTimeout(badge))}
 
-/* chat open locks scroll on phones (menu-safe) */
 /* card tilt on desktop */
 if(FINE&&!RM){$('#grid').addEventListener('pointermove',e=>{const c=e.target.closest('.trip');if(!c)return;const r=c.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.setProperty('--ry',(x*6).toFixed(2)+'deg');c.style.setProperty('--rx',(-y*6).toFixed(2)+'deg')});
  $('#grid').addEventListener('pointerout',e=>{const c=e.target.closest('.trip');if(c&&!c.contains(e.relatedTarget)){c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg')}})}
@@ -117,21 +110,16 @@ if(G&&window.ScrollTrigger){
  /* mood circles */
  G.from('#moods .mood',{opacity:0,scale:.6,y:20,duration:.7,ease:'power3.out',stagger:.06,scrollTrigger:{trigger:'#moods',start:'top 88%',end:'bottom 20%',toggleActions:'play none none none'}});
  /* first card reveal */
- G.set('#grid .trip,#tba .tbi',{opacity:0});
+ G.set('#grid .trip',{opacity:0});
  ST.batch('#grid .trip',{start:'top 92%',once:true,onEnter:b=>G.fromTo(b,{opacity:0,y:40,scale:.96},{opacity:1,y:0,scale:1,duration:.8,ease:'power3.out',stagger:.08,clearProps:'transform'})});
- /* counters */
- document.querySelectorAll('[data-count]').forEach(el=>{const n=+el.dataset.count;if(!n)return;const o={v:0};G.to(o,{v:n,duration:1.6,ease:'power2.out',scrollTrigger:{trigger:el,start:'top 90%',end:'bottom 10%',toggleActions:'play none none none'},onUpdate:()=>el.textContent=Math.round(o.v)})});
  /* journey: road fills, van drives, steps light up */
  const j=$('#journey');
  G.fromTo('#roadFill',{scaleY:0},{scaleY:1,ease:'none',scrollTrigger:{trigger:j,start:'top 60%',end:'bottom 60%',scrub:.6}});
  G.fromTo('#vanbug',{y:0},{y:()=>j.offsetHeight-44,ease:'none',scrollTrigger:{trigger:j,start:'top 60%',end:'bottom 60%',scrub:.6,invalidateOnRefresh:true}});
  document.querySelectorAll('.step').forEach((s,i)=>{const fromX=innerWidth>760?(i%2?60:-60):40;G.from(s.querySelector('.card'),{opacity:0,x:fromX,duration:.9,ease:'power3.out',scrollTrigger:{trigger:s,start:'top 78%',end:'bottom 20%',toggleActions:'play none none none',onEnter:()=>s.classList.add('lit'),onLeaveBack:()=>s.classList.remove('lit')}})});
- /* van seats pop */
- G.from('#vanArt rect.seat',{scale:0,opacity:0,duration:.5,ease:'back.out(2)',stagger:{each:.03,from:'start'},scrollTrigger:{trigger:'#vanArt',start:'top 85%',end:'bottom 20%',toggleActions:'play none none none'}});
  /* departure ticket */
  G.from('#deps .bar i',{scaleX:0,duration:1.4,ease:'power2.out',scrollTrigger:{trigger:'#deps',start:'top 80%',end:'bottom 20%',toggleActions:'play none none none'}});
  G.from('#deps .tl3 li',{opacity:0,x:-16,duration:.5,stagger:.08,ease:'power2.out',scrollTrigger:{trigger:'#deps',start:'top 75%',end:'bottom 20%',toggleActions:'play none none none'}});
- ST.batch('#tba .tbi',{start:'top 92%',once:true,onEnter:b=>G.fromTo(b,{opacity:0,y:24},{opacity:1,y:0,duration:.6,ease:'power3.out',stagger:.05})});
  /* mosaic parallax columns */
  G.matchMedia().add('(min-width: 600px)',()=>{document.querySelectorAll('#wall .col').forEach((c,i)=>G.fromTo(c,{y:i===1?-40:40},{y:i===1?-260:-140,ease:'none',scrollTrigger:{trigger:'#wall',start:'top bottom',end:'bottom top',scrub:true}}))});
  /* footer wordmark */
