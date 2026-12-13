@@ -80,10 +80,10 @@ script=script[:k]+extra+'\n'+script[k:]
 # data
 script=script.replace('/*DATA*/',open('trips2.json').read().strip()).replace('/*PHOTOS*/',open('photos.json').read().strip()).replace('/*DETAIL*/',open('detail.json').read().strip())
 head=src[:head_end]
-head=head.replace('family=Baloo+2:wght@500;600;700;800&family=Mukta:wght@400;500;600;700','family=Baloo+2:wght@500;600;700;800&family=Fraunces:ital,opsz,wght@1,9..144,600&family=Mukta:wght@400;500;600;700')
-head=head.replace('<meta name="viewport"','<meta name="theme-color" content="#071e21">\n<meta name="viewport"')
+head=head.replace('family=Baloo+2:wght@500;600;700;800&family=Mukta:wght@400;500;600;700','family=Fraunces:ital,opsz,wght@0,9..144,400..500;1,9..144,400..500&family=Noto+Serif+Devanagari:wght@400;500')
+head=head.replace('<meta name="viewport"','<meta name="theme-color" content="#f4f0e8">\n<meta name="viewport"')
 gate="<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('m');setTimeout(()=>document.documentElement.classList.remove('m'),3500)</script>\n"
-out=head+gate+'<style>\n'+css+'</style>\n</head>\n<body>\n'+body+'\n<script src="vendor/gsap.min.js"></script>\n<script src="vendor/ScrollTrigger.min.js"></script>\n<script src="vendor/SplitText.min.js"></script>\n<script src="vendor/Flip.min.js"></script>\n<script>'+script+'</script>\n</body>\n</html>\n'
+out=head+'<style>\n'+css+'</style>\n</head>\n<body>\n'+body+'\n<script>'+script+'</script>\n</body>\n</html>\n'
 open('../index.html','w').write(out)
 import os,re as _re
 os.makedirs('/home/user/preview',exist_ok=True)

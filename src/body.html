@@ -1,9 +1,8 @@
-<div class="prog" id="prog" aria-hidden="true"></div>
 <header class="hdr" id="hdr">
   <div class="wrap">
     <a class="logo" href="#home"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#0f5c63"/><path d="M6 27c5-9 9-13 14-13s9 4 14 13z" fill="#f4a62a"/><circle cx="27" cy="12" r="4" fill="#fff3d6"/><path d="M6 29h28" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 3"/></svg><span class="brand">Kahaani Trails</span></a>
     <nav class="links" aria-label="Main"><a href="#trips">Trips</a><a href="#upcoming">Dates</a><a href="#how">How it works</a><a href="#about">Why us</a><a href="#guides">Guides</a><a href="#faq">FAQs</a><a href="#contact">Contact</a></nav>
-    <button class="btn b-mango b-sm navplan" type="button" data-chat>Plan our trip</button>
+    <button class="navplan" type="button" data-chat>Plan our trip</button>
     <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="mmenu" aria-label="Open menu"><span></span><span></span><span></span></button>
   </div>
 </header>
@@ -12,17 +11,15 @@
 <main id="home">
 <section class="hero" aria-labelledby="heroT">
   <div class="hero-media" id="heroArt"><video id="heroVid" poster="video/bg-1080.jpg" autoplay muted loop playsinline disablepictureinpicture preload="auto" aria-hidden="true"></video><script>{const v=document.getElementById('heroVid'),port=matchMedia('(max-aspect-ratio: 4/5)').matches,c=navigator.connection,save=c&&(c.saveData||/2g/.test(c.effectiveType||'')),k=port?'bg-portrait':'bg-1080';v.poster='video/'+k+'.jpg';if(!save&&!matchMedia('(prefers-reduced-motion: reduce)').matches){v.innerHTML='<source src="video/'+k+'.webm" type=\'video/webm; codecs="av01.0.08M.08"\'><source src="video/'+k+'.mp4" type="video/mp4">';v.load()}else{v.removeAttribute('autoplay')}}</script></div>
-  <button type="button" id="snd" class="snd" aria-pressed="false">🔇 Sound on</button>
+  <button type="button" id="snd" class="snd" aria-pressed="false">Watch our film</button>
   <div class="wrap">
     <div>
-      <span class="pill" data-h><span class="dot"></span>Small group trips for 3 to 4 families</span>
       <h1 id="heroT" data-split>Road trips planned around your kids, shared with the families you <span class="serif">love</span></h1>
-      <p class="lead" data-h>Gather 3 or 4 families, hop into one Tempo Traveller from Ghaziabad, Delhi or Noida, and let us handle the hotels, food stops, sightseeing and every little detail.</p>
+      <p class="lead" data-h>Small group trips for 3 to 4 families. Hop into one Tempo Traveller from Ghaziabad, Delhi or Noida, and let us handle the hotels, food stops, sightseeing and every little detail.</p>
       <div class="ctas" data-h><a class="btn b-mango" href="#trips">Explore trips <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a><button class="btn b-glass" type="button" data-chat>Plan my trip</button></div>
     </div>
     <div class="pass" id="nextDep" data-h></div>
   </div>
-  <span class="scrollcue" aria-hidden="true"></span>
 </section>
 
 
@@ -97,9 +94,9 @@
       <h2 id="enqT" data-split>Tell us about your group</h2>
       <p class="lead" data-r>Fill this in and we'll prepare your WhatsApp message. Richa or the team will call you back with dates, hotels and a price for your families.</p>
       <div class="contact-list" data-r>
-        <a href="https://wa.me/918851919484"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#25d366"/><path d="M9 23l1.2-3.6A7.5 7.5 0 1 1 13 22z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg><span><small>WhatsApp and calls</small>+91 88519 19484</span></a>
-        <a href="tel:+919990835910"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#f4a62a"/><path d="M11 9h3l1.5 4-2 1.2a9 9 0 0 0 4.3 4.3L19 16.5l4 1.5v3a2 2 0 0 1-2 2A13 13 0 0 1 9 11a2 2 0 0 1 2-2z" fill="#2b1a00"/></svg><span><small>Also call</small>+91 99908 35910</span></a>
-        <div><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#ef6f5e"/><path d="M16 7a6 6 0 0 0-6 6c0 5 6 12 6 12s6-7 6-12a6 6 0 0 0-6-6z" fill="#fff"/><circle cx="16" cy="13" r="2.2" fill="#ef6f5e"/></svg><span><small>Based in</small>Ghaziabad, Uttar Pradesh</span></div>
+        <a href="https://wa.me/918851919484"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20l1.2-3.6A7.5 7.5 0 1 1 9 19z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span><small>WhatsApp and calls</small>+91 88519 19484</span></a>
+        <a href="tel:+919990835910"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h3l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v3a3 3 0 0 1-3 3A16 16 0 0 1 3 6a3 3 0 0 1 3-3z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span><small>Also call</small>+91 99908 35910</span></a>
+        <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-6.2-6-11a6 6 0 0 1 12 0c0 4.8-6 11-6 11z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="10" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span><small>Based in</small>Ghaziabad, Uttar Pradesh</span></div>
       </div>
     </div>
     <form class="form" id="enq" data-r>
@@ -166,13 +163,12 @@
 
 <footer>
   <div class="wrap">
-    <div><a class="logo" href="#home" style="color:#fff"><span class="brand">Kahaani Trails</span></a><p style="margin-top:10px">Family group road trips from Ghaziabad, Delhi and Noida, planned around children and shared with friends.</p></div>
+    <div><a class="logo" href="#home"><span class="brand">Kahaani Trails</span></a><p style="margin-top:10px">Family group road trips from Ghaziabad, Delhi and Noida, planned around children and shared with friends.</p></div>
     <div><h4>Trips</h4><ul id="fTrips"></ul></div>
     <div><h4>Company</h4><ul><li><a href="#about">About us</a></li><li><a href="#how">How it works</a></li><li><a href="#upcoming">Upcoming departures</a></li><li><a href="#faq">FAQs</a></li></ul></div>
     <div><h4>Contact</h4><ul><li><a href="https://wa.me/918851919484">WhatsApp +91 88519 19484</a></li><li><a href="tel:+919990835910">+91 99908 35910</a></li><li>Ghaziabad, Uttar Pradesh</li></ul></div>
   </div>
   <details><summary>Photo credits</summary><ul class="credits" id="credits"></ul><p style="font-size:13px">Photos from Wikimedia Commons under Creative Commons licences.</p></details>
-  <div class="bigmark" aria-hidden="true">Kahaani Trails</div>
   <div class="fine"><span>© 2027 <span class="brand">Kahaani Trails</span></span><span>Family group trips from Ghaziabad, Delhi and Noida</span></div>
 </footer>
 <a class="fab" href="https://wa.me/918851919484" aria-label="Chat on WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 26l1.6-4.8A9.5 9.5 0 1 1 12 24.4z" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/><path d="M12.5 11.5c.5-1 1.5-1 2 0l.8 1.8-1 1.2a6 6 0 0 0 3.2 3.2l1.2-1 1.8.8c1 .5 1 1.5 0 2-2 1.4-5 .4-7.3-2.2-1.8-2-2.4-4.4-.7-5.8z" fill="#fff"/></svg></a>
