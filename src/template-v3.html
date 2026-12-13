@@ -546,7 +546,7 @@ select,input,textarea{font-size:16px!important}
 <a class="fab" href="https://wa.me/918851919484" aria-label="Chat on WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 26l1.6-4.8A9.5 9.5 0 1 1 12 24.4z" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/><path d="M12.5 11.5c.5-1 1.5-1 2 0l.8 1.8-1 1.2a6 6 0 0 0 3.2 3.2l1.2-1 1.8.8c1 .5 1 1.5 0 2-2 1.4-5 .4-7.3-2.2-1.8-2-2.4-4.4-.7-5.8z" fill="#fff"/></svg></a>
 
 <button class="chatfab" id="chatfab" type="button" aria-expanded="false" aria-controls="chat"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 8a4 4 0 0 1 4-4h14a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H14l-6 5v-5H9a4 4 0 0 1-4-4z" fill="#0f5c63"/><circle cx="12" cy="13" r="1.8" fill="#fff"/><circle cx="16" cy="13" r="1.8" fill="#fff"/><circle cx="20" cy="13" r="1.8" fill="#fff"/></svg><span>Plan my trip</span></button>
-<section class="chat" id="chat" role="dialog" aria-label="Trip planner chat"><div class="chead"><div class="av">K</div><div><b>Trip planner</b><small>Hindi ya English, jaise aap chahein</small></div><button type="button" id="chatx" aria-label="Close chat">×</button></div><div class="cmsgs" id="cmsgs" aria-live="polite"></div><div class="cchips" id="cchips"></div><form class="cform" id="cform"><input id="cin" autocomplete="off" aria-label="Your message" placeholder="Type here / yahan likhiye"><button type="submit">Send</button></form></section>
+<section class="chat" id="chat" role="dialog" aria-label="Trip planner chat"><div class="chead"><div class="av">K</div><div><b>Trip planner</b><div class="clang" id="clang" role="group" aria-label="Chat language"><button type="button" data-l="en" aria-pressed="false">English</button><button type="button" data-l="hi" lang="hi" aria-pressed="false">हिन्दी</button><button type="button" data-l="hl" aria-pressed="false">Hinglish</button></div></div><button type="button" id="chatx" aria-label="Close chat">×</button></div><div class="cmsgs" id="cmsgs" aria-live="polite"></div><div class="cchips" id="cchips"></div><form class="cform" id="cform"><input id="cin" autocomplete="off" aria-label="Your message" placeholder="Type here / यहाँ लिखिए"><button type="submit">Send</button></form></section>
 <dialog id="dlg" aria-labelledby="dTitle"></dialog>
 <div class="bbar" role="navigation" aria-label="Quick actions"><a href="#trips"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20l6-12 4 7 3-4 5 9z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Trips</a><a href="#upcoming"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="2"/></svg>Dates</a><button type="button" class="bb-plan" data-chat><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-6l-5 4v-4H7a3 3 0 0 1-3-3z" fill="currentColor"/></svg>Plan trip</button><a href="https://wa.me/918851919484" class="bb-wa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20l1.2-3.6A7.5 7.5 0 1 1 9 19z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>WhatsApp</a><a href="tel:+918851919484"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h3l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v3a3 3 0 0 1-3 3A16 16 0 0 1 3 6a3 3 0 0 1 3-3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Call</a></div>
 
@@ -559,15 +559,16 @@ const PH=/*PHOTOS*/;
 const DET=/*DETAIL*/;
 /*CHAT-LOGIC-START*/
 const TAGS={'vrindavan-barsana':['spiritual','short','heritage','easy'],'jodhpur-jaisalmer':['desert','heritage','adventure'],'amritsar':['heritage','spiritual','short'],'manali-sissu':['snow','mountains','adventure'],'shimla-narkanda':['mountains','snow','nature'],'jibhi':['nature','mountains','offbeat','adventure'],'udaipur-chittorgarh':['heritage','lakes'],'rishikesh-mussoorie-chakrata':['adventure','spiritual','mountains','nature'],'tehri-gangotri':['spiritual','lakes','mountains'],'badrinath-chopta':['spiritual','mountains','adventure'],'nainital-mukteshwar':['lakes','mountains','nature']};
-const KW={snow:'snow barf baraf thand thanda cold winter ski sledging',mountains:'mountain mountains pahad pahadon pahadi hill hills himalaya valley view',desert:'desert registan camel dune dunes sand rajasthan thar',heritage:'fort forts qila mahal palace palaces history itihas heritage culture museum',spiritual:'temple mandir dharmik religious yatra pilgrimage darshan ganga gurudwara spiritual devotional dham',lakes:'lake lakes jheel boat boating water paani',adventure:'adventure rafting trek trekking zipline camping thrill masti hiking',nature:'nature jungle forest green hariyali peace shanti quiet calm offbeat',easy:'relax relaxed aaram easy slow chill short'};
-const MONTHS={jan:1,january:1,feb:2,february:2,mar:3,march:3,apr:4,april:4,may:5,jun:6,june:6,jul:7,july:7,aug:8,august:8,sep:9,sept:9,september:9,oct:10,october:10,nov:11,november:11,dec:12,december:12,janwari:1,farwari:2,march:3,april:4,mai:5,june:6,july:7,agast:8,sitambar:9,aktubar:10,navambar:11,disambar:12};
-const SEAS={summer:[4,5,6],garmi:[5,6],garmiyon:[5,6],winter:[12,1,2],sardi:[12,1,2],sardiyon:[12,1,2],monsoon:[7,8],barish:[7,8],diwali:[10,11],holi:[3],newyear:[12,1],christmas:[12],spring:[3,4],autumn:[10,11]};
-const words=s=>s.toLowerCase().replace(/[^a-z0-9ऀ-ॿ.\s]/g,' ').split(/\s+/).filter(Boolean);
-function parseMood(s){const w=new Set(words(s));const tags=[];for(const k in KW){if(KW[k].split(' ').some(x=>w.has(x)))tags.push(k)}return tags}
-function parseAges(s){const t=s.toLowerCase();const a=[];(t.match(/\b\d{1,2}(?:\.\d)?\b/g)||[]).forEach(n=>{const v=parseFloat(n);if(v>=0&&v<=17)a.push(v)});if(/month|mahine|mahina/.test(t)&&!a.length)a.push(1);if(/baby|toddler|infant|chhota|chhoti|bacha|bachha|shishu/.test(t)&&!a.length)a.push(2);if(/teen|teenager|jawan/.test(t))a.push(14);return a}
-function parseMonths(s){const w=words(s);const out=new Set();w.forEach(x=>{if(MONTHS[x])out.add(MONTHS[x]);if(SEAS[x])SEAS[x].forEach(m=>out.add(m))});if(/new year/.test(s.toLowerCase()))[12,1].forEach(m=>out.add(m));if(/summer (holiday|vacation)|garmi ki chhutti/i.test(s))[5,6].forEach(m=>out.add(m));return [...out]}
-function parseBudget(s){const t=s.toLowerCase().replace(/,/g,'');if(/no limit|koi limit nahi|flexible|any|kuch bhi|jo bhi|nahi pata|not sure|skip/.test(t))return null;let m=t.match(/(\d+(?:\.\d+)?)\s*(lakh|lac|l)\b/);if(m)return Math.round(parseFloat(m[1])*100000);m=t.match(/(\d+(?:\.\d+)?)\s*k\b/);if(m)return Math.round(parseFloat(m[1])*1000);m=t.match(/\d{4,7}/);if(m)return +m[0];m=t.match(/\b(\d{2})\b/);if(m&&/thousand|hazaar|hazar/.test(t))return +m[1]*1000;return undefined}
-function parseDays(s){const m=s.match(/\b(\d{1,2})\b/);if(m){const v=+m[1];if(v>=2&&v<=15)return v}if(/weekend/i.test(s))return 4;if(/week|hafta|hafte/i.test(s))return 7;return null}
+const KW={snow:'snow barf baraf thand thanda cold winter ski sledging बर्फ बरफ ठंड ठंडा ठंडी हिमपात',mountains:'mountain mountains pahad pahadon pahadi hill hills himalaya valley view पहाड पहाडों पहाडी हिमालय घाटी हिल',desert:'desert registan camel dune dunes sand rajasthan thar रेगिस्तान मरुस्थल ऊँट ऊंट रेत टीले राजस्थान',heritage:'fort forts qila mahal palace palaces history itihas heritage culture museum किला किले कीला महल इतिहास विरासत संस्कृति संग्रहालय',spiritual:'temple mandir dharmik religious yatra pilgrimage darshan ganga gurudwara spiritual devotional dham मंदिर मन्दिर धार्मिक यात्रा तीर्थ दर्शन गंगा गुरुद्वारा धाम भक्ति',lakes:'lake lakes jheel boat boating water paani झील नाव नौका पानी',adventure:'adventure rafting trek trekking zipline camping thrill masti hiking एडवेंचर साहसिक राफ्टिंग ट्रेक ट्रेकिंग कैंपिंग रोमांच मस्ती',nature:'nature jungle forest green hariyali peace shanti quiet calm offbeat प्रकृति जंगल हरियाली शांति शांत सुकून',easy:'relax relaxed aaram easy slow chill short आराम आसान आरामदायक धीरे'};
+const MONTHS={'जनवरी':1,'फरवरी':2,'मार्च':3,'अप्रैल':4,'अप्रेल':4,'मई':5,'जून':6,'जुलाई':7,'अगस्त':8,'सितंबर':9,'सितम्बर':9,'अक्टूबर':10,'अक्तूबर':10,'नवंबर':11,'नवम्बर':11,'दिसंबर':12,'दिसम्बर':12,jan:1,january:1,feb:2,february:2,mar:3,march:3,apr:4,april:4,may:5,jun:6,june:6,jul:7,july:7,aug:8,august:8,sep:9,sept:9,september:9,oct:10,october:10,nov:11,november:11,dec:12,december:12,janwari:1,farwari:2,march:3,april:4,mai:5,june:6,july:7,agast:8,sitambar:9,aktubar:10,navambar:11,disambar:12};
+const SEAS={'गर्मी':[5,6],'गर्मियों':[5,6],'गरमी':[5,6],'सर्दी':[12,1,2],'सर्दियों':[12,1,2],'बारिश':[7,8],'मानसून':[7,8],'बरसात':[7,8],'दिवाली':[10,11],'दीवाली':[10,11],'होली':[3],summer:[4,5,6],garmi:[5,6],garmiyon:[5,6],winter:[12,1,2],sardi:[12,1,2],sardiyon:[12,1,2],monsoon:[7,8],barish:[7,8],diwali:[10,11],holi:[3],newyear:[12,1],christmas:[12],spring:[3,4],autumn:[10,11]};
+const norm=s=>String(s).normalize('NFD').replace(/\u093C/g,'').replace(/[०-९]/g,d=>'०१२३४५६७८९'.indexOf(d)).normalize('NFC');
+const words=s=>norm(s).toLowerCase().replace(/[^a-z0-9ऀ-ॿ.\s]/g,' ').split(/\s+/).filter(Boolean);
+function parseMood(s){const w=new Set(words(s));const tags=[];for(const k in KW){if(words(KW[k]).some(x=>w.has(x)))tags.push(k)}return tags}
+function parseAges(s){const t=s.toLowerCase();const a=[];(t.match(/\b\d{1,2}(?:\.\d)?\b/g)||[]).forEach(n=>{const v=parseFloat(n);if(v>=0&&v<=17)a.push(v)});if(/month|mahine|mahina|महीन/.test(t)&&!a.length)a.push(1);if(/baby|toddler|infant|chhota|chhoti|bacha|bachha|shishu|शिशु|छोटा|छोटी|बेबी/.test(t)&&!a.length)a.push(2);if(/teen|teenager|jawan|किशोर|टीन/.test(t))a.push(14);return a}
+function parseMonths(s){const w=words(s);const out=new Set();w.forEach(x=>{if(MONTHS[x])out.add(MONTHS[x]);if(SEAS[x])SEAS[x].forEach(m=>out.add(m))});if(/new year|नया साल|नए साल/.test(s.toLowerCase()))[12,1].forEach(m=>out.add(m));if(/summer (holiday|vacation)|garmi ki chhutti|गर्मी की छुट्टि/i.test(s))[5,6].forEach(m=>out.add(m));return [...out]}
+function parseBudget(s){const t=s.toLowerCase().replace(/,/g,'');if(/no limit|koi limit nahi|flexible|any|kuch bhi|jo bhi|nahi pata|not sure|skip|फ्लेक्सिबल|कोई लिमिट नहीं|कुछ भी|पता नहीं/.test(t))return null;let m=t.match(/(\d+(?:\.\d+)?)\s*(lakh|lac|l\b|लाख)/);if(m)return Math.round(parseFloat(m[1])*100000);m=t.match(/(\d+(?:\.\d+)?)\s*k\b/);if(m)return Math.round(parseFloat(m[1])*1000);m=t.match(/\d{4,7}/);if(m)return +m[0];m=t.match(/\b(\d{1,3})\b/);if(m&&/thousand|hazaar|hazar|हजार/.test(t))return +m[1]*1000;return undefined}
+function parseDays(s){const m=s.match(/\b(\d{1,2})\b/);if(m){const v=+m[1];if(v>=2&&v<=15)return v}if(/weekend|वीकेंड/i.test(s))return 4;if(/week|hafta|hafte|हफ्त|सप्ताह/i.test(s))return 7;return null}
 function parseFamilies(s){const m=s.match(/\b(\d{1,2})\b/);return m?+m[1]:null}
 const minAge=t=>parseInt(t.ages)||0;
 function scoreTrip(t,a){let sc=0;const why=[];const tags=TAGS[t.id]||[];
@@ -582,20 +583,26 @@ function scoreTrip(t,a){let sc=0;const why=[];const tags=TAGS[t.id]||[];
 function rank(a,T){return T.map(t=>scoreTrip(t,a)).sort((x,y)=>y.sc-x.sc)}
 const MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const MOODNAME={snow:'snow',mountains:'mountains',desert:'desert',heritage:'forts and heritage',spiritual:'temples and the Ganga',lakes:'lakes and boating',adventure:'adventure',nature:'nature and peace',short:'a short trip',offbeat:'offbeat places',easy:'a relaxed pace'};
-function reasonText(r,a,lang){const t=r.t;const out=[];const en=lang!=='hi';
+const MOODNAME_HI={snow:'बर्फ़',mountains:'पहाड़',desert:'रेगिस्तान',heritage:'किले और विरासत',spiritual:'मंदिर और गंगा',lakes:'झील और नौका-विहार',adventure:'एडवेंचर',nature:'प्रकृति और शांति',short:'छोटी ट्रिप',offbeat:'कम भीड़ वाली जगहें',easy:'आराम की रफ़्तार'};
+const MOODNAME_HL={snow:'snow',mountains:'pahad',desert:'desert',heritage:'qile aur virasat',spiritual:'mandir aur Ganga',lakes:'jheel aur boating',adventure:'adventure',nature:'nature aur shanti',short:'chhoti trip',offbeat:'offbeat jagah',easy:'aaram ki raftaar'};
+const MN_HI=['जनवरी','फ़रवरी','मार्च','अप्रैल','मई','जून','जुलाई','अगस्त','सितंबर','अक्टूबर','नवंबर','दिसंबर'];
+const LEVEL_HI={Relaxed:'आरामदायक',Easy:'आसान',Active:'थोड़ी भाग-दौड़ वाली'};
+const pick=(lang,en,hl,hi)=>lang==='hi'?hi:lang==='hl'?hl:en;
+function reasonText(r,a,lang){const t=r.t;const out=[];const T3=(en,hl,hi)=>pick(lang,en,hl,hi);const m0=minAge(t);
+ const mn=ms=>ms.map(m=>lang==='hi'?MN_HI[m-1]:MN[m-1]).join(', ');const price='₹'+t.price.toLocaleString('en-IN');
  r.why.forEach(w=>{
-  if(w.k==='mood')out.push(en?`it covers ${w.v.map(x=>MOODNAME[x]).join(' and ')}, which you asked for`:`isme ${w.v.map(x=>MOODNAME[x]).join(' aur ')} hai, jo aapne bataya`);
-  if(w.k==='monthOK')out.push(en?`${a.months.filter(m=>t.months.includes(m)).map(m=>MN[m-1]).join(', ')} is a good time to go`:`${a.months.filter(m=>t.months.includes(m)).map(m=>MN[m-1]).join(', ')} ke liye ye sahi samay hai`);
-  if(w.k==='ageOK'&&a.minAge!=null)out.push(en?`it suits kids from age ${minAge(t)||'any'} and up (your youngest is ${a.minAge})`:`ye ${minAge(t)||'har'} saal se bade bachchon ke liye theek hai (aapka sabse chhota ${a.minAge} saal ka hai)`);
-  if(w.k==='budgetOK')out.push(en?`it starts at ₹${t.price.toLocaleString('en-IN')} per adult, within your budget`:`ye ₹${t.price.toLocaleString('en-IN')} per adult se shuru hota hai, aapke budget mein`);
-  if(w.k==='days'&&w.d===0)out.push(en?`${t.days} days is exactly what you wanted`:`${t.days} din bilkul aapki pasand ke hain`);
+  if(w.k==='mood')out.push(T3(`it covers ${w.v.map(x=>MOODNAME[x]).join(' and ')}, which you asked for`,`isme ${w.v.map(x=>MOODNAME_HL[x]).join(' aur ')} hai, jo aapne bataya`,`इसमें ${w.v.map(x=>MOODNAME_HI[x]).join(' और ')} है, जो आपने बताया`));
+  if(w.k==='monthOK'){const ms=mn(a.months.filter(m=>t.months.includes(m)));out.push(T3(`${ms} is a good time to go`,`${ms} ke liye ye sahi samay hai`,`${ms} में जाने का यह सही समय है`))}
+  if(w.k==='ageOK'&&a.minAge!=null)out.push(m0?T3(`it suits kids aged ${m0} and up (your youngest is ${a.minAge})`,`ye ${m0} saal se bade bachchon ke liye theek hai (aapka sabse chhota ${a.minAge} saal ka hai)`,`यह ${m0} साल और उससे बड़े बच्चों के लिए ठीक है (आपका सबसे छोटा बच्चा ${a.minAge} साल का है)`):T3(`it suits kids of every age`,`ye har umar ke bachchon ke liye theek hai`,`यह हर उम्र के बच्चों के लिए ठीक है`));
+  if(w.k==='budgetOK')out.push(T3(`it starts at ${price} per adult, within your budget`,`ye ${price} per adult se shuru hota hai, aapke budget mein`,`यह ${price} प्रति वयस्क से शुरू होता है, आपके बजट में`));
+  if(w.k==='days'&&w.d===0)out.push(T3(`${t.days} days is exactly what you wanted`,`${t.days} din bilkul aapki pasand ke hain`,`${t.days} दिन, बिल्कुल जितने आप चाहते थे`));
  });
- if(!out.length)out.push(en?`it is one of our most popular family trips`:`ye hamari sabse pasandida family trips mein se ek hai`);
+ if(!out.length)out.push(T3(`it is one of our most popular family trips`,`ye hamari sabse pasandida family trips mein se ek hai`,`यह हमारी सबसे पसंदीदा फ़ैमिली ट्रिप्स में से एक है`));
  return out.slice(0,3)}
-function warnText(r,a,lang){const en=lang!=='hi';const w=[];r.why.forEach(x=>{
- if(x.k==='monthBad')w.push(en?`it is not the best season in your month (best: ${r.t.season})`:`aapke mahine mein ye best season nahi hai (best: ${r.t.season})`);
- if(x.k==='ageBad')w.push(en?`it is better for kids aged ${r.t.ages}`:`ye ${r.t.ages} saal ke bachchon ke liye behtar hai`);
- if(x.k==='budgetBad')w.push(en?`it may be above your budget`:`ye aapke budget se upar ja sakta hai`)});return w}
+function warnText(r,a,lang){const T3=(en,hl,hi)=>pick(lang,en,hl,hi);const w=[];r.why.forEach(x=>{
+ if(x.k==='monthBad')w.push(T3(`it is not the best season in your month (best: ${r.t.season})`,`aapke mahine mein ye best season nahi hai (best: ${r.t.season})`,`आपके महीने में यह सबसे अच्छा मौसम नहीं है (सबसे अच्छा: ${r.t.season})`));
+ if(x.k==='ageBad')w.push(T3(`it is better for kids aged ${r.t.ages}`,`ye ${r.t.ages} saal ke bachchon ke liye behtar hai`,`यह ${r.t.ages} साल के बच्चों के लिए बेहतर है`));
+ if(x.k==='budgetBad')w.push(T3(`it may be above your budget`,`ye aapke budget se upar ja sakta hai`,`यह आपके बजट से ऊपर जा सकता है`))});return w}
 /*CHAT-LOGIC-END*/
 T.forEach(t=>t.photos=PH[t.id]||[]);
 const MOODS={snow:['Snow & tunnels','First snow, ropeways and hot springs'],mountains:['Mountains & orchards','Pine forests, meadows and apple valleys'],desert:['Desert & forts','Dunes, camels and golden forts'],heritage:['Forts & heritage','Palaces, lakes and living history'],spiritual:['Temples & the Ganga','Char Dham shrines and high meadows'],lakes:['Lakes & boats','Paddle boats and easy hill walks'],adventure:['River & adventure','Rafting, waterfalls and campfires']};
@@ -788,58 +795,76 @@ $('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writ
 const CHAT_API=''; // optional: URL of the server-side proxy (see server/README.md). Never put an API key here.
 {
 const box=$('#chat'),msgs=$('#cmsgs'),chips=$('#cchips'),form=$('#cform'),cin=$('#cin'),fab=$('#chatfab');
-let lang='hi',step=-1,ans={},started=false,lastRank=null;
-const L=(en,hi)=>lang==='hi'?hi:en;
-const HI_WORDS=/\b(hai|hain|chahte|chahiye|kya|kaise|kitna|kitne|mere|hum|humare|bachche|bachcha|bacche|aap|apni|mujhe|nahi|ghumna|jaana|jana|ke liye|ka|ki|ko|se|mein|me)\b/i;
+let lang=null,step=-1,ans={},started=false,lastRank=null;
+try{const v=localStorage.getItem('kt-lang');if(['en','hi','hl'].includes(v))lang=v}catch{}
+const L=(en,hl,hi)=>pick(lang||'en',en,hl,hi);
+const DEVA=/[ऀ-ॿ]/;
+const HI_WORDS=/\b(hai|hain|chahte|chahiye|kya|kaise|kitna|kitne|mere|hum|humare|bachche|bachcha|bacche|aap|apni|mujhe|nahi|ghumna|jaana|jana|ke liye|ka|ki|ko|se|mein|me|karna|karni|chalo|achha|accha|bhi|aur)\b/i;
+const detect=v=>DEVA.test(v)?'hi':HI_WORDS.test(v)?'hl':/[a-z]/i.test(v)?'en':null;
+const C=(en,hl,hi,val)=>({label:L(en,hl,hi),val});
 const steps=[
- {key:'mood',q:()=>L('What kind of trip would your family enjoy? (pick or type: snow, mountains, desert, forts, temples, lakes, adventure, peaceful)','Aap apni family trip kis tarah ki chahte hain? Snow, pahad, desert, qile, mandir, jheel, adventure ya shanti?'),
-  chips:()=>[['Snow','Snow','snow'],['Mountains','Pahad','mountains'],['Desert and forts','Desert aur qile','desert heritage'],['Temples and Ganga','Mandir aur Ganga','spiritual'],['Lakes','Jheel','lakes'],['Adventure','Adventure','adventure'],['Peace and nature','Shanti, nature','nature'],['Easy and relaxed','Aaram se','easy']].map(c=>({label:lang==='hi'?c[1]:c[0],val:c[2]})),
-  parse:s=>{const m=parseMood(s);ans.moods=m;return true}},
- {key:'ages',q:()=>L('How old are your kids? (e.g. 4 and 9)','Bachchon ki umar kitni hai? (jaise 4 aur 9)'),
-  chips:()=>[{label:L('Under 5','5 se chhote'),val:'3'},{label:L('5 to 10','5 se 10'),val:'7'},{label:L('Teens','Teenager'),val:'14'},{label:L('Mixed ages','Alag alag umar'),val:'3 9 14'}],
+ {key:'mood',q:()=>L('What kind of trip would your family enjoy? Pick one below or type it: snow, mountains, desert, forts, temples, lakes, adventure or peace.','Aap apni family trip kis tarah ki chahte hain? Snow, pahad, desert, qile, mandir, jheel, adventure ya shanti?','आपके परिवार को कैसी यात्रा पसंद आएगी? नीचे से चुनें या लिखें: बर्फ़, पहाड़, रेगिस्तान, किले, मंदिर, झील, एडवेंचर या शांति।'),
+  chips:()=>[C('Snow','Snow','बर्फ़','snow'),C('Mountains','Pahad','पहाड़','mountains'),C('Desert and forts','Desert aur qile','रेगिस्तान और किले','desert heritage'),C('Temples and Ganga','Mandir aur Ganga','मंदिर और गंगा','spiritual'),C('Lakes','Jheel','झील','lakes'),C('Adventure','Adventure','एडवेंचर','adventure'),C('Peace and nature','Shanti, nature','शांति और प्रकृति','nature'),C('Easy and relaxed','Aaram se','आराम से','easy')],
+  parse:s=>{ans.moods=parseMood(s);return true}},
+ {key:'ages',q:()=>L('How old are your kids? (e.g. 4 and 9)','Bachchon ki umar kitni hai? (jaise 4 aur 9)','बच्चों की उम्र कितनी है? (जैसे 4 और 9)'),
+  chips:()=>[C('Under 5','5 se chhote','5 से छोटे','3'),C('5 to 10','5 se 10','5 से 10','7'),C('Teens','Teenager','किशोर (13+)','14'),C('Mixed ages','Alag alag umar','अलग-अलग उम्र','3 9 14')],
   parse:s=>{const a=parseAges(s);ans.minAge=a.length?Math.min(...a):null;return true}},
- {key:'month',q:()=>L('Which month are you planning to travel?','Kis mahine mein jaana chahte hain?'),
-  chips:()=>[['Next month','Agle mahine'],['Summer holidays','Garmi ki chhutti'],['Monsoon','Barish'],['Diwali','Diwali'],['Winter','Sardi'],['New Year','New Year'],['Not sure','Pata nahi']].map(c=>({label:lang==='hi'?c[1]:c[0],val:c[0]==='Next month'?MN2():c[0]==='Summer holidays'?'May june':c[0]==='Not sure'?'skip':c[0]})),
+ {key:'month',q:()=>L('Which month are you planning to travel?','Kis mahine mein jaana chahte hain?','आप किस महीने में जाना चाहते हैं?'),
+  chips:()=>[C('Next month','Agle mahine','अगले महीने',MN2()),C('Summer holidays','Garmi ki chhutti','गर्मी की छुट्टियाँ','May june'),C('Monsoon','Barish','बारिश','Monsoon'),C('Diwali','Diwali','दिवाली','Diwali'),C('Winter','Sardi','सर्दी','Winter'),C('New Year','New Year','नया साल','New Year'),C('Not sure','Pata nahi','पता नहीं','skip')],
   parse:s=>{ans.months=parseMonths(s);return true}},
- {key:'budget',q:()=>L('Budget per adult? (e.g. 15000, or "flexible")','Ek adult ka budget kitna hai? (jaise 15000, ya "flexible")'),
-  chips:()=>[{label:'₹10,000',val:'10000'},{label:'₹15,000',val:'15000'},{label:'₹20,000',val:'20000'},{label:'₹25,000+',val:'30000'},{label:L('Flexible','Flexible'),val:'flexible'}],
-  parse:s=>{const b=parseBudget(s);ans.budget=b||null;return true}},
- {key:'group',q:()=>L('How many families or people are travelling?','Kitne families ya log jaa rahe hain?'),
-  chips:()=>[{label:L('Just us (1 family)','Sirf hum (1 family)'),val:'1'},{label:L('2 to 3 families','2 se 3 families'),val:'3'},{label:L('4 families','4 families'),val:'4'}],
+ {key:'budget',q:()=>L('What is your budget per adult? (e.g. 15000, or "flexible")','Ek adult ka budget kitna hai? (jaise 15000, ya "flexible")','एक वयस्क का बजट कितना है? (जैसे 15000, या "फ्लेक्सिबल")'),
+  chips:()=>[{label:'₹10,000',val:'10000'},{label:'₹15,000',val:'15000'},{label:'₹20,000',val:'20000'},{label:'₹25,000+',val:'30000'},C('Flexible','Flexible','फ्लेक्सिबल','flexible')],
+  parse:s=>{ans.budget=parseBudget(s)||null;return true}},
+ {key:'group',q:()=>L('How many families or people are travelling?','Kitne families ya log jaa rahe hain?','कितने परिवार या लोग जा रहे हैं?'),
+  chips:()=>[C('Just us (1 family)','Sirf hum (1 family)','सिर्फ़ हम (1 परिवार)','1'),C('2 to 3 families','2 se 3 families','2 से 3 परिवार','3'),C('4 families','4 families','4 परिवार','4')],
   parse:s=>{ans.families=parseFamilies(s);return true}},
- {key:'days',q:()=>L('How many days can you take?','Kitne din ka time hai?'),
-  chips:()=>[{label:L('Weekend (3-4)','Weekend (3-4)'),val:'4'},{label:'5',val:'5'},{label:'6-7',val:'7'},{label:L('Flexible','Flexible'),val:'flexible'}],
+ {key:'days',q:()=>L('How many days can you take?','Kitne din ka time hai?','आपके पास कितने दिन हैं?'),
+  chips:()=>[C('Weekend (3-4)','Weekend (3-4)','वीकेंड (3-4)','4'),{label:'5',val:'5'},{label:'6-7',val:'7'},C('Flexible','Flexible','फ्लेक्सिबल','flexible')],
   parse:s=>{ans.days=parseDays(s);return true}}];
 function MN2(){const d=new Date();return MN[(d.getMonth()+1)%12]}
 const add=(cls,html)=>{const d=document.createElement('div');d.className=cls;d.innerHTML=html;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d};
-const say=t=>add('m bot',esc(t)),me=t=>add('m me',esc(t));
-function setChips(list){chips.innerHTML='';list.forEach(c=>{const b=document.createElement('button');b.type='button';b.textContent=c.label;b.onclick=()=>submit(c.val,c.label);chips.appendChild(b)})}
+const say=t=>{const d=add('m bot',esc(t));if(lang==='hi')d.lang='hi';return d},me=t=>{const d=add('m me',esc(t));if(DEVA.test(t))d.lang='hi';return d};
+function setChips(list){chips.innerHTML='';list.forEach(c=>{const b=document.createElement('button');b.type='button';b.textContent=c.label;if(DEVA.test(c.label))b.lang='hi';b.onclick=()=>submit(c.val,c.label);chips.appendChild(b)})}
 function ask(){const s=steps[step];say(s.q());setChips(s.chips())}
-function start(){if(started)return;started=true;say('Namaste! 🙏 Main aapki family ke liye sahi trip dhoondhne mein madad karunga. I can chat in Hindi or English, whichever you like.');
- step=0;ask()}
+const LANGS=[['en','English'],['hi','हिन्दी'],['hl','Hinglish']];
+function paintLang(){document.querySelectorAll('#clang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lang));
+ cin.placeholder=L('Type your answer…','Yahan likhiye…','यहाँ लिखिए…');form.querySelector('button').textContent=L('Send','Bhejein','भेजें');box.lang=lang==='hi'?'hi':'en'}
+function greet(pre){say(L("Great! I'll help you find the right trip for your family. Just a few quick questions.",'Badhiya! Main aapki family ke liye sahi trip dhoondhne mein madad karunga. Bas kuch chhote sawaal.','बढ़िया! मैं आपके परिवार के लिए सही ट्रिप ढूँढने में मदद करूँगा। बस कुछ छोटे सवाल।'));step=0;if(pre&&pre.length){ans.moods=pre;step=1}ask()}
+function setLang(l,fromUser){if(!l)return;const changed=l!==lang;lang=l;try{localStorage.setItem('kt-lang',l)}catch{}paintLang();
+ if(step===-2){greet();return}
+ if(!changed||!fromUser)return;
+ if(step>=0&&step<steps.length)ask();else if(step===99&&lastRank)recommend()}
+function start(){if(started)return;started=true;paintLang();
+ if(lang){say(L('Namaste! 🙏','Namaste! 🙏','नमस्ते! 🙏'));greet();return}
+ say('Namaste! 🙏 Which language would you like to chat in?\nआप किस भाषा में बात करना चाहेंगे?');step=-2;
+ chips.innerHTML='';LANGS.forEach(([k,n])=>{const b=document.createElement('button');b.type='button';b.textContent=n;if(k==='hi')b.lang='hi';b.onclick=()=>{me(n);setLang(k,true)};chips.appendChild(b)})}
 function reset(){msgs.innerHTML='';ans={};step=-1;started=false;lastRank=null;start()}
 function recommend(){
  const r=rank(ans,T);lastRank=r;const top=r[0],alts=r.slice(1,3);
  chips.innerHTML='';
- say(L('Thank you! Here is my best match for your family:','Shukriya! Aapki family ke liye sabse achha match ye hai:'));
+ say(L('Thank you! Here is my best match for your family:','Shukriya! Aapki family ke liye sabse achha match ye hai:','धन्यवाद! आपके परिवार के लिए सबसे अच्छा मैच यह है:'));
  const reasons=reasonText(top,ans,lang),warns=warnText(top,ans,lang);
  const wa='https://wa.me/'+WA+'?text='+encodeURIComponent(`Hi ${BRAND}! The trip planner suggested "${top.t.name}" for us. Kids' youngest age: ${ans.minAge??'-'}. Month: ${(ans.months||[]).map(m=>MN[m-1]).join(', ')||'flexible'}. Please share dates and price.`);
- add('rec',`<div class="rh">${L('Best match','Sabse achha match')}</div><div class="rb"><h4>${esc(top.t.name)}</h4><div style="color:var(--soft);font-size:15px">${top.t.days} ${L('days','din')} · ${rupee(top.t.price)} / adult · ${esc(top.t.level)}</div><div>${L('Why this trip:','Kyun ye trip:')}</div><ul>${reasons.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${warns.length?`<div style="font-size:15px">⚠️ ${L('Keep in mind: ','Dhyan rakhein: ')}${esc(warns.join('; '))}</div>`:''}<div class="ra"><button class="btn b-mango" type="button" data-view="${esc(top.t.id)}">${L('View trip plan','Trip plan dekhein')}</button><a class="btn b-wa" href="${wa}" target="_blank" rel="noopener">WhatsApp</a></div></div>`);
- add('m bot alts',`${L('Other good options: ','Aur achhe options: ')}${alts.map(a=>`<button type="button" data-view="${esc(a.t.id)}">${esc(a.t.name)}</button>`).join(', ')}`);
- step=99;setChips([{label:L('Start again','Dobara shuru karein'),val:'__reset'}]);
+ const lvl=lang==='hi'?(LEVEL_HI[top.t.level]||top.t.level):top.t.level;
+ const card=add('rec',`<div class="rh">${L('Best match','Sabse achha match','सबसे अच्छा मैच')}</div><div class="rb"><h4>${esc(top.t.name)}</h4><div style="color:var(--soft);font-size:15px">${top.t.days} ${L('days','din','दिन')} · ${rupee(top.t.price)} / ${L('adult','adult','वयस्क')} · ${esc(lvl)}</div><div>${L('Why this trip:','Kyun ye trip:','यह ट्रिप क्यों:')}</div><ul>${reasons.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${warns.length?`<div style="font-size:15px">⚠️ ${L('Keep in mind: ','Dhyan rakhein: ','ध्यान रखें: ')}${esc(warns.join('; '))}</div>`:''}<div class="ra"><button class="btn b-mango" type="button" data-view="${esc(top.t.id)}">${L('View trip plan','Trip plan dekhein','ट्रिप प्लान देखें')}</button><a class="btn b-wa" href="${wa}" target="_blank" rel="noopener">WhatsApp</a></div></div>`);
+ if(lang==='hi')card.lang='hi';
+ add('m bot alts',`${L('Other good options: ','Aur achhe options: ','और अच्छे विकल्प: ')}${alts.map(a=>`<button type="button" data-view="${esc(a.t.id)}">${esc(a.t.name)}</button>`).join(', ')}`);
+ step=99;setChips([{label:L('Start again','Dobara shuru karein','फिर से शुरू करें'),val:'__reset'}]);
  if(CHAT_API)llmNote(top,alts)}
-async function llmNote(top,alts){const w=add('typing',L('Writing a personal note…','Ek chhota note likh raha hoon…'));
+async function llmNote(top,alts){const w=add('typing',L('Writing a personal note…','Ek chhota note likh raha hoon…','एक छोटा नोट लिख रहा हूँ…'));
  try{const ctl=new AbortController();setTimeout(()=>ctl.abort(),15000);
   const res=await fetch(CHAT_API,{method:'POST',headers:{'Content-Type':'application/json'},signal:ctl.signal,body:JSON.stringify({lang,answers:ans,best:top.t.id,alternatives:alts.map(a=>a.t.id)})});
   const j=await res.json();w.remove();if(j&&typeof j.reply==='string'&&j.reply)say(j.reply.slice(0,900))}catch{w.remove()}}
 function submit(val,label){val=String(val).trim();if(!val)return;
  if(val==='__reset'){reset();return}
- if(step===99){me(label||val);say(L('Tap a trip above, or start again to change your answers.','Upar se trip chuniye, ya dobara shuru karke jawab badal lijiye.'));return}
+ if(!label&&step!==-2){const d=detect(val);if(d==='hi'||d==='hl'||(d==='en'&&val.split(/\s+/).length>=3))setLang(d,false)}
+ if(step===-2){me(val);const pre=parseMood(norm(val));step=-3;setLang(detect(val)||'en',true);greet(pre);return}
+ if(step===99){me(label||val);say(L('Tap a trip above, or start again to change your answers.','Upar se trip chuniye, ya dobara shuru karke jawab badal lijiye.','ऊपर से कोई ट्रिप चुनें, या जवाब बदलने के लिए फिर से शुरू करें।'));return}
  if(step<0)return;
- if(HI_WORDS.test(val)&&!label)lang='hi';else if(!label&&/^[\x00-\x7f]+$/.test(val)&&!HI_WORDS.test(val)&&val.split(/\s+/).length>3)lang='en';
  me(label||val);
- const s=steps[step];s.parse(/^(skip|pata nahi|not sure|flexible)$/i.test(val)?'':val);
+ const nv=norm(val),s=steps[step];s.parse(/^(skip|pata nahi|not sure|flexible|पता नहीं|फ्लेक्सिबल|छोड़ें|छोडें)$/i.test(nv)?'':nv);
  step++;if(step>=steps.length)recommend();else ask()}
+document.getElementById('clang').addEventListener('click',e=>{const b=e.target.closest('button[data-l]');if(!b)return;if(!started)start();setLang(b.dataset.l,true)});
 form.addEventListener('submit',e=>{e.preventDefault();const v=cin.value;cin.value='';submit(v)});
 const open=()=>{box.classList.add('open');fab.setAttribute('aria-expanded','true');start();cin.focus()};
 const close=()=>{box.classList.remove('open');fab.setAttribute('aria-expanded','false');fab.focus()};

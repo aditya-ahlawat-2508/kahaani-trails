@@ -41,7 +41,7 @@ http.createServer((req, res) => {
       const a = j.answers || {};
       const prompt = `A family told a trip planner: moods ${JSON.stringify(a.moods || [])}, youngest child age ${a.minAge ?? 'unknown'}, months ${JSON.stringify(a.months || [])}, budget per adult ${a.budget ?? 'flexible'}, families ${a.families ?? 'unknown'}, days ${a.days ?? 'flexible'}.
 Best match: ${best}. Alternatives: ${alts.join('; ')}.
-Write a warm 2-3 sentence note recommending the best match and why it suits this family, in ${j.lang === 'hi' ? 'Hinglish (Hindi in Roman script)' : 'English'}. Do not invent prices, dates or facts beyond what is given.`;
+Write a warm 2-3 sentence note recommending the best match and why it suits this family, in ${j.lang === 'hi' ? 'Hindi written in Devanagari script' : j.lang === 'hl' ? 'Hinglish (Hindi in Roman script)' : 'English'}. Do not invent prices, dates or facts beyond what is given.`;
       const r = await fetch('https://api.anthropic.com/v1/messages', {
         method: 'POST',
         headers: { 'x-api-key': KEY, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
