@@ -290,6 +290,61 @@ dialog::backdrop{background:rgba(6,24,26,.6)}
 .cform button{min-height:46px;padding:0 18px;border-radius:12px;border:0;background:var(--mango);color:#2b1a00;font:700 16px Mukta,sans-serif;cursor:pointer}
 .typing{align-self:flex-start;color:var(--soft);font-size:14px}
 .dact{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+
+/* ---------- mobile first ---------- */
+html{scroll-padding-top:80px;-webkit-text-size-adjust:100%}
+body{overflow-x:hidden}
+select,input,textarea{font-size:16px!important}
+.burger,.mmenu,.bbar{display:none}
+@media(max-width:860px){
+ .navplan{display:none}
+ .burger{display:grid;align-content:center;gap:5px;width:48px;height:48px;border:0;border-radius:12px;background:var(--tint);cursor:pointer;padding:0 12px}
+ .burger span{display:block;height:3px;border-radius:2px;background:var(--teal2);transition:transform .2s,opacity .2s}
+ .burger[aria-expanded=true] span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+ .burger[aria-expanded=true] span:nth-child(2){opacity:0}
+ .burger[aria-expanded=true] span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+ .mmenu:not([hidden]){display:grid;padding:4px max(5vw,16px) 16px;border-top:1px solid var(--line);max-height:calc(100dvh - 70px);overflow:auto}
+ .mmenu a:not(.btn){display:flex;align-items:center;min-height:52px;font:600 19px Mukta,sans-serif;text-decoration:none;border-bottom:1px solid var(--line)}
+ .mm-cta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+ .mm-cta .btn{font-size:15px;padding:10px 12px}
+}
+@media(max-width:760px){
+ .top{display:none}
+ nav .wrap{padding:8px 16px;gap:10px}
+ .logo{font-size:21px;white-space:nowrap}.logo svg{width:36px;height:36px}
+ body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+ .fab,.chatfab{display:none!important}
+ .bbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:35;background:var(--bg);border-top:1px solid var(--line);padding:4px 4px calc(4px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px rgba(0,0,0,.08)}
+ .bbar a,.bbar button{all:unset;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;font:600 12px Mukta,sans-serif;color:var(--ink);cursor:pointer;border-radius:12px;text-align:center}
+ .bbar svg{width:24px;height:24px}
+ .bbar .bb-plan{background:var(--mango);color:#2b1a00;margin:2px}
+ .bbar .bb-wa{color:#128c4a}
+ .bbar a:active,.bbar button:active{background:var(--tint)}
+ .band{padding-inline:16px}
+ h1{font-size:clamp(32px,9vw,40px)}
+ h2{font-size:clamp(26px,7.4vw,34px)}
+ .hero .wrap>div:first-child{display:flex;flex-direction:column;align-items:flex-start}
+ .hero .wrap>div:first-child>*{max-width:100%}
+ .hero .ctas{width:100%}
+ .nextdep{order:5;margin-top:18px;width:100%}
+ .hero .ctas{display:grid;grid-template-columns:1fr;gap:12px}
+ .hero .ctas .btn{width:100%}
+ .tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ .tabs::-webkit-scrollbar{display:none}
+ .tabs button{min-height:44px;display:flex;align-items:center;white-space:nowrap;flex:none}
+ dialog{width:100%;max-width:100%;height:100dvh;max-height:100dvh;margin:0;border-radius:0}
+ dialog .close{position:fixed;top:calc(10px + env(safe-area-inset-top));right:10px;z-index:5;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+ .dact{position:sticky;bottom:0;background:var(--bg);padding:10px 0 calc(10px + env(safe-area-inset-bottom));margin-bottom:-10px;border-top:1px solid var(--line);z-index:2}
+ .dact .btn{flex:1 1 140px}
+ .chat{inset:0!important;width:100%!important;height:100dvh!important;max-height:none;border-radius:0;border:0;z-index:60}
+ .chead{padding-top:calc(12px + env(safe-area-inset-top))}
+ .chead button{min-width:44px;min-height:44px}
+ .cform{padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+ footer a{display:inline-block;padding:8px 0}
+ footer ul{gap:0}
+ .dep .btn,.tbi .btn{width:100%}
+ .form .btn,form .btn[type=submit]{width:100%}
+}
 </style>
 </head>
 <body>
@@ -301,8 +356,10 @@ dialog::backdrop{background:rgba(6,24,26,.6)}
   <div class="wrap">
     <a class="logo" href="#home"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#0f5c63"/><path d="M6 27c5-9 9-13 14-13s9 4 14 13z" fill="#f4a62a"/><circle cx="27" cy="12" r="4" fill="#fff3d6"/><path d="M6 29h28" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 3"/></svg><span class="brand">Kahaani Trails</span></a>
     <div class="links"><a href="#trips">Trips</a><a href="#upcoming">Upcoming</a><a href="#how">How it works</a><a href="#about">About</a><a href="#guides">Guides</a><a href="#faq">FAQs</a><a href="#contact">Contact</a></div>
-    <button class="btn b-mango" type="button" data-chat>Plan our trip</button>
+    <button class="btn b-mango navplan" type="button" data-chat>Plan our trip</button>
+    <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="mmenu" aria-label="Open menu"><span></span><span></span><span></span></button>
   </div>
+  <div class="mmenu" id="mmenu" hidden><a href="#trips">Trips</a><a href="#upcoming">Upcoming departures</a><a href="#how">How it works</a><a href="#about">About us</a><a href="#guides">Guides</a><a href="#faq">FAQs</a><a href="#contact">Contact</a><div class="mm-cta"><a class="btn b-wa" href="https://wa.me/918851919484">WhatsApp us</a><a class="btn b-ghost" href="tel:+918851919484">Call us</a></div></div>
 </nav>
 
 <main id="home">
@@ -412,12 +469,12 @@ dialog::backdrop{background:rgba(6,24,26,.6)}
     </div>
     <form class="form" id="enq">
       <div><label for="eName">Your name</label><input id="eName" required autocomplete="name"></div>
-      <div><label for="ePhone">Phone (WhatsApp)</label><input id="ePhone" required inputmode="tel" autocomplete="tel"></div>
+      <div><label for="ePhone">Phone (WhatsApp)</label><input id="ePhone" type="tel" required inputmode="tel" autocomplete="tel" pattern="[0-9+ ]{10,15}" placeholder="10-digit mobile number"></div>
       <div><label for="eTrip">Trip</label><select id="eTrip"><option value="">Help us choose</option></select></div>
       <div><label for="eMonth">Month</label><select id="eMonth"><option value="">Flexible</option></select></div>
       <div><label for="eFam">Number of families</label><select id="eFam"><option>1 (join a group)</option><option>2</option><option selected>3</option><option>4</option></select></div>
       <div><label for="ePick">Pickup point</label><select id="ePick"><option>Raj Nagar Extension</option><option>Delhi</option><option>Noida</option></select></div>
-      <div><label for="eAdults">Adults in total</label><input id="eAdults" type="number" min="1" max="30" value="8"></div>
+      <div><label for="eAdults">Adults in total</label><input id="eAdults" type="number" inputmode="numeric" min="1" max="30" value="8"></div>
       <div><label for="eKids">Children's ages</label><input id="eKids" placeholder="e.g. 3, 6, 9, 12"></div>
       <div><label for="eBud">Budget per adult</label><select id="eBud"><option>Flexible</option><option>Under ₹12,000</option><option>₹12,000 to ₹18,000</option><option>₹18,000 to ₹25,000</option><option>Above ₹25,000</option></select></div>
       <div><label for="eNeeds">Special needs</label><select id="eNeeds"><option>None</option><option>Vegetarian or Jain food</option><option>Grandparents (short walks, lifts)</option><option>Medical needs</option><option>Infant or toddler</option><option>Several of these</option></select></div>
@@ -491,6 +548,7 @@ dialog::backdrop{background:rgba(6,24,26,.6)}
 <button class="chatfab" id="chatfab" type="button" aria-expanded="false" aria-controls="chat"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 8a4 4 0 0 1 4-4h14a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H14l-6 5v-5H9a4 4 0 0 1-4-4z" fill="#0f5c63"/><circle cx="12" cy="13" r="1.8" fill="#fff"/><circle cx="16" cy="13" r="1.8" fill="#fff"/><circle cx="20" cy="13" r="1.8" fill="#fff"/></svg><span>Plan my trip</span></button>
 <section class="chat" id="chat" role="dialog" aria-label="Trip planner chat"><div class="chead"><div class="av">K</div><div><b>Trip planner</b><small>Hindi ya English, jaise aap chahein</small></div><button type="button" id="chatx" aria-label="Close chat">×</button></div><div class="cmsgs" id="cmsgs" aria-live="polite"></div><div class="cchips" id="cchips"></div><form class="cform" id="cform"><input id="cin" autocomplete="off" aria-label="Your message" placeholder="Type here / yahan likhiye"><button type="submit">Send</button></form></section>
 <dialog id="dlg" aria-labelledby="dTitle"></dialog>
+<div class="bbar" role="navigation" aria-label="Quick actions"><a href="#trips"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20l6-12 4 7 3-4 5 9z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Trips</a><a href="#upcoming"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="2"/></svg>Dates</a><button type="button" class="bb-plan" data-chat><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-6l-5 4v-4H7a3 3 0 0 1-3-3z" fill="currentColor"/></svg>Plan trip</button><a href="https://wa.me/918851919484" class="bb-wa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20l1.2-3.6A7.5 7.5 0 1 1 9 19z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>WhatsApp</a><a href="tel:+918851919484"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h3l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v3a3 3 0 0 1-3 3A16 16 0 0 1 3 6a3 3 0 0 1 3-3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Call</a></div>
 
 <script>
 {
@@ -1061,7 +1119,7 @@ function openTrip(id){const t=T.find(x=>x.id===id);if(!t)return;
  <div data-panel="nb" hidden><div class="chips">${t.nearby.map(n=>`<span>${esc(n)}</span>`).join('')}</div></div>
  <div data-panel="inc" hidden><div class="cols"><div><h4>Included</h4><ul>${(t.inc||INC).map(x=>`<li>${x}</li>`).join('')}</ul></div><div><h4>Not included</h4><ul>${(t.exc||EXC).map(x=>`<li>${x}</li>`).join('')}</ul></div></div></div>
  <div data-panel="pk" hidden><ul>${pack(t).map(x=>`<li>${esc(x)}</li>`).join('')}</ul><button class="btn b-ghost" type="button" data-print="${esc(t.id)}" style="min-height:44px">Print or save packing list</button></div>
- <div class="calc"><div><label for="cA">Adults</label><input id="cA" type="number" min="1" max="30" value="2"></div><div><label for="cK">Kids 5 to 11</label><input id="cK" type="number" min="0" max="20" value="1"></div><div><label for="cT">Kids under 5</label><input id="cT" type="number" min="0" max="20" value="1"></div><div class="tot"><small class="note">Estimate for your family</small><b id="cOut"></b><small class="note">Child rate assumed at 70%, under 5 free without a bed</small></div></div>
+ <div class="calc"><div><label for="cA">Adults</label><input id="cA" type="number" inputmode="numeric" min="1" max="30" value="2"></div><div><label for="cK">Kids 5 to 11</label><input id="cK" type="number" inputmode="numeric" min="0" max="20" value="1"></div><div><label for="cT">Kids under 5</label><input id="cT" type="number" inputmode="numeric" min="0" max="20" value="1"></div><div class="tot"><small class="note">Estimate for your family</small><b id="cOut"></b><small class="note">Child rate assumed at 70%, under 5 free without a bed</small></div></div>
  <div class="dact"><a class="btn b-wa" id="dWa" href="#">Ask on WhatsApp</a><a class="btn b-mango" href="#contact" data-close data-pick="${esc(t.id)}">Hold our seats</a></div></div>`;
  const calc=()=>{const a=+$('#cA').value||0,k=+$('#cK').value||0;const tot=a*t.price+Math.round(k*t.price*.7);$('#cOut').textContent=rupee(tot);
   $('#dWa').href='https://wa.me/'+WA+'?text='+encodeURIComponent(`Hi ${BRAND}! We're interested in "${t.name}" (${dn(t,"/")}). We are ${a} adults, ${k} kids aged 5 to 11 and ${+$('#cT').value||0} kids under 5. Please share dates and price.`)};
@@ -1153,6 +1211,9 @@ const open=()=>{box.classList.add('open');fab.setAttribute('aria-expanded','true
 const close=()=>{box.classList.remove('open');fab.setAttribute('aria-expanded','false');fab.focus()};
 fab.addEventListener('click',()=>box.classList.contains('open')?close():open());
 $('#chatx').addEventListener('click',close);
+{const b=$('#burger'),m=$('#mmenu');const set=o=>{b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu');m.hidden=!o};b.addEventListener('click',()=>set(m.hidden));m.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});document.addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});addEventListener('resize',()=>{if(innerWidth>860)set(false)})}
+{const v=$('#heroVid'),c=navigator.connection;if(v&&c&&(c.saveData||/2g/.test(c.effectiveType||''))){v.removeAttribute('autoplay');v.preload='none';v.pause()}}
+{const c=$('#chat');new MutationObserver(()=>{if(innerWidth<=760)document.body.style.overflow=c.classList.contains('open')?'hidden':''}).observe(c,{attributes:true,attributeFilter:['class']})}
 box.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 document.addEventListener('click',e=>{if(e.target.closest('[data-chat]'))open();const v=e.target.closest('[data-view]');if(v){if(innerWidth<900)box.classList.remove('open');openTrip(v.dataset.view)}});
 }
