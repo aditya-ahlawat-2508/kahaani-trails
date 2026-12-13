@@ -72,3 +72,9 @@ Photos are from Wikimedia Commons under free licences (licence shown per photo);
 - Bhimtal Lake: Subhrajyoti07, [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Panoramic_view_of_Bhimtal_lake_from_Aquarium_Island_Cafe_by_The_Lake_Hill.jpg)
 - Hills across Bhimtal Lake: Subhrajyoti07, [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:View_of_the_hill_across_the_Bhimtal_lake.jpg)
 - Naini Lake, Nainital: Patil Srushti, [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Naini_lake_of_Nainital.jpg)
+
+## Redesign v4 (source and build)
+
+The page is built from `src/`: `template-v3.html` (the previous page, whose script logic is reused), `style.css`, `body.html`, `helpers.js` and `extra.js` (new layout, shortlist, film button and GSAP motion), plus the data files `trips2.json`, `photos.json` and `detail.json`. Run `cd src && python3 build.py` to write `index.html`. Change the departure date in the `DEP` line of `src/template-v3.html`.
+
+Animations use GSAP 3.15.1 (ScrollTrigger, SplitText, Flip), self-hosted in `vendor/` under GSAP's no-charge standard licence. Motion is transform and opacity only and switches off when the phone asks for reduced motion. Card and mood photos use 720px WebP copies in `images/t/`.

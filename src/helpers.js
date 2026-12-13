@@ -1,0 +1,3 @@
+const thumb=f=>/\/t\//.test(f)?String(f):String(f).replace('images/','images/t/').replace(/\.jpg$/,'.webp');
+const HEART='<svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-9-8.6A4.9 4.9 0 0 1 12 6.6a4.9 4.9 0 0 1 9 4.8C19 15.6 12 20 12 20z" fill="none" stroke="currentColor" stroke-width="2"/></svg><svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-9-8.6A4.9 4.9 0 0 1 12 6.6a4.9 4.9 0 0 1 9 4.8C19 15.6 12 20 12 20z" fill="currentColor"/></svg>';
+const ARR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
